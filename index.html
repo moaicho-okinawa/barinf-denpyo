@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BAR INFINITY 売上伝票 v29</title>
+<title>BAR INFINITY 売上伝票 v30</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10192e">
 <style>
@@ -142,7 +142,7 @@ input{font-size:1.08rem}
 <script>
 (function(){
 'use strict';
-/* BAR INFINITY 売上伝票 v29
+/* BAR INFINITY 売上伝票 v30
 データはこのスマホのブラウザ内（localStorage）にだけ保存される。
 保存キー barinf.denpyo.v1 は今後も変更しない（データ引き継ぎのため）。 */
 var KEY='barinf.denpyo.v1', PREV='barinf.denpyo.v1.prev';
@@ -591,8 +591,13 @@ if(oc){ ask('未会計の伝票があります', 'まだ会計していない伝
 else{ doSave(); }
 }}),
 h('button',{text:'LINEで送る', onclick:function(){
+var doSend=function(){
 var text=closeText(d, ts, exp, diff);
 window.open('https://line.me/R/share?text='+encodeURIComponent(text), '_blank');
+};
+var oc=S.slips.filter(function(sl){ return sl.items.length; }).length;
+if(oc){ ask('未会計の伝票があります', 'まだ会計していない伝票が '+oc+'枚 あります。\n今の売上には、その分が入っていません。\nこのままLINEで送りますか？', 'このまま送る', doSend); }
+else{ doSend(); }
 }}),
 h('div',{class:'hint',text:'LINEが開くので、送る相手を選んで送信してください（自動では送られません）。'})
 ]);
@@ -804,7 +809,7 @@ txp.appendChild(h('div',{class:'hint',text:'日ごとの売上・仕入れ・人
 txp.appendChild(h('button',{text:'今月分をCSVで書き出す', onclick:function(){ downloadCsv(bizDate().slice(0,7)); }}));
 txp.appendChild(h('button',{text:'全期間をCSVで書き出す', onclick:function(){ downloadCsv(null); }}));
 wrap.appendChild(txp);
-wrap.appendChild(h('div',{class:'credit',text:'BAR INFINITY 売上伝票 v29 ・ © 2026 陽'}));
+wrap.appendChild(h('div',{class:'credit',text:'BAR INFINITY 売上伝票 v30 ・ © 2026 陽'}));
 return wrap;
 }
 
