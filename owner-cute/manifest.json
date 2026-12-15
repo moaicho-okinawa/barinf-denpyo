@@ -1,0 +1,22 @@
+{
+  "name": "BAR INFINITY 売上伝票",
+  "short_name": "売上伝票",
+  "id": "/barinf-denpyo/owner-cute/",
+  "start_url": "/barinf-denpyo/owner-cute/",
+  "scope": "/barinf-denpyo/owner-cute/",
+  "display": "standalone",
+  "background_color": "#FFF6F8",
+  "theme_color": "#FFF6F8",
+  "icons": [
+    {
+      "src": "../denpyo-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../denpyo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
