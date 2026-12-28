@@ -1,9 +1,9 @@
-/* BAR INFINITY 売上伝票・練習用レジ オフライン用（v139）
+/* BAR INFINITY 売上伝票・練習用レジ オフライン用（v144）
    assets/sw.js として置き、ホーム画面のアイコンからは
    assets/index.html（本体と同じ内容のコピー）を開く。
    一度開いて準備が終われば、電波が無くても開ける。
    保存する物は、このフォルダ（assets/）の中の物だけにそろえる。 */
-var CACHE117 = 'barinf-denpyo-v139';
+var CACHE117 = 'barinf-denpyo-v144';
 /* v122: レジ自身の保存はこの名前で始まる物だけ。同じドメインにある
    他のアプリ（模合帳など）の保存は、更新の掃除でも読み出しでも触らない。 */
 var CACHE_PREFIX122 = 'barinf-denpyo-';

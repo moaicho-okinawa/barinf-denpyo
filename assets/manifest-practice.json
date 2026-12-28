@@ -1,7 +1,7 @@
 {
-  "name": "BAR INFINITY 練習用レジ v139",
+  "name": "BAR INFINITY 練習用レジ v144",
   "short_name": "練習用レジ",
-  "description": "BAR INFINITYの従業員用・練習用レジ（本物の売上には入りません）",
+  "description": "BAR INFINITYのスタッフ用・練習用レジ（本物の売上には入りません）",
   "lang": "ja",
   "start_url": "practice.html",
   "scope": "./",
