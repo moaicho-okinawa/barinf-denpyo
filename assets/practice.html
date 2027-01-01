@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- v151 練習用が実機（content://media/ でファイルを開く形）でも開けない問題を直した: v150の「#practiceを付けて開き直す（reload）」は、content:// では開き直し自体ができないため、ページを移らず・開き直さず、その場で本物⇔練習用を切り替える形にした（保存する所・二重保存・別タブ通知は今までどおり本物と別。切り替え前に今の記録を保存し、保存できないときは切り替えず知らせる）。同じような所も全部調べ、ホーム画面用ページが開けない開き方では案内画面を出す、表・控えのファイル保存ができないときは文をコピーできる、控えファイルを選ぶ欄は画面に置いてから開く、ようにした。記録・計算・合言葉・LINE報告の中身は変更なし。
+<!-- v152 オーナー用とスタッフ専用を、ホーム画面の名前・アイコンと画面の上の大きな帯で分かるようにした: オーナー用は黒と金（王・「オーナー用」）、スタッフ専用は青（ス・「スタッフ専用」）、練習用は今までどおり緑（練・「練習用レジ」）。スタッフに渡すアドレスは assets / staff.html（青いアイコンで追加できる）。今までの配布先アドレス・ホーム画面用ページから開いたスマホは、そのままスタッフ専用として出す（入れ直さなくても画面の帯は青い「スタッフ専用」になる。アイコンも青にしたいときは、前のアイコンを消して新しいアドレスから入れ直す）。オーナー用はこのページと assets / owner.html。記録の保存する所・計算・合言葉・LINE報告の中身は変更なし（名前と色だけ）。
+     v151 練習用が実機（content://media/ でファイルを開く形）でも開けない問題を直した: v150の「#practiceを付けて開き直す（reload）」は、content:// では開き直し自体ができないため、ページを移らず・開き直さず、その場で本物⇔練習用を切り替える形にした（保存する所・二重保存・別タブ通知は今までどおり本物と別。切り替え前に今の記録を保存し、保存できないときは切り替えず知らせる）。同じような所も全部調べ、ホーム画面用ページが開けない開き方では案内画面を出す、表・控えのファイル保存ができないときは文をコピーできる、控えファイルを選ぶ欄は画面に置いてから開く、ようにした。記録・計算・合言葉・LINE報告の中身は変更なし。
      v150 練習用が開けない問題を直した: 練習用は別ページ（assets / practice.html）へのリンクをやめ、同じページを #practice で開き直す形にした（保存する所は今までどおり本物と別）。1つのファイルで開いたとき、練習用のアドレス表示・コピー・LINE送信に長い文字（data:...）が混ざらないよう、アドレスの組み立て方も直した。同じような所を全部調べ、ホーム画面用ページ・本物のレジへの戻り方、LINEが開けないとき（文をコピーして知らせる）、コピーできないとき（文を出して長押しコピー）、表・控えのダウンロード（保存できたか確認）、LINE報告の長い文（ボタンが下に隠れないよう枠内スクロール）も直した。記録・計算・合言葉・LINE報告の中身は変更なし。
      v149 監査して直した: ①暗証番号が未設定のスマホでスタッフが最初の暗証番号を作れないようにした。合言葉が入ったスマホ・記録のあるスマホでは直接決められず、オーナーが自分のスマホ（設定→オーナーだけの暗証番号）で作る「暗証番号を入れる文」を貼ったときだけ入る（文の中に暗証番号そのものは書かれていない）。合言葉を貼る前に作った暗証番号は、別の合言葉を入れたときに消える（記録を作ってから貼っても消える）。何も入っていない新しいスマホだけ、オーナーが最初に直接決められる。「暗証番号を外す」は、外すと二度と決め直せなくなるため消した ②記録の控えと税金の表を出すボタンが壊れていた（言葉の置き換えでURLが「アドレス」になっていた）のを直した。変な言葉「戻すことしました」なども直した ③押せそうで押せなかった所を押せるようにした（注文の−1が0のとき、注文が無いときの「ぴったり／会計」、お金が足りないときの「現金で会計」、延長の人数、伝票の1お金・2注文・3会計）。押すと理由や行き先が出る ④締め・設定で下のボタンに重なっていた浮き「＋伝票」を消した（伝票画面の「＋伝票」はそのまま）。小さいボタン（開く・閉じる等）を52pxにそろえ、締めの進み具合の文字が途中で折れないようにし、上の日付を1行にした。確認画面は「やめる」を先に出す ⑤本物のツケに練習のお客さんを最初から入れないようにした（練習用レジには今までどおり入る。今ある練習記録は消していない）。記録・計算・合言葉・LINE報告の取り込みは変更なし。
      v148 LINE報告を直した（スタッフのiPhoneで長い報告がLINEで送れない問題）: ①「コピーしてLINEに貼る」を大きな主ボタンにし、LINEで開くのは下のボタンにした。コピーした通から順に✓が付き、次に押すボタンが光る。全部コピー（または開く）と、締め画面に「送った」が出る ②報告を約2,000文字ごとに分けて送る（前は9,000文字を超えたときだけ分けていた）。取り込み用データの中身・お店の合言葉の確認（署名）・ツケだけ合流は変えていない。見出し【LINE報告 ◯/◯通目】の形も前と同じなので、前の版のスマホでも取り込める。記録・計算・暗証番号・合言葉の仕組みは変更なし。
@@ -31,14 +32,14 @@
      v122 他のアプリの保存を消さない対策: 更新時の古い保存の掃除（assets / sw.js）は、レジ自身の名前（barinf-denpyo-）で始まる分だけ消す。同じ場所（同じドメイン）にある模合帳など他のアプリの保存には触らない。保存済み画面の読み出しもレジ自身の保存の中だけを見る。記録の保存（localStorageのキー・IndexedDB・別タブ通知）はもともとレジ専用の名前で分かれている。
      v121 スマホ内保存と同期の弱さ対策（できる範囲）: 記録をlocalStorageともう1つの保存先（IndexedDB）に二重保存し、本体が消えた・壊れた・古い状態に戻ったときは新しい方から自動で戻す。全削除では二重保存も消す。別タブへはBroadcastChannelでも即知らせ、戻る操作で古い画面が復活したとき（pageshow）も読み直す。控えが古いときは締め・履歴タブでも知らせ、その場で共有してスマホの外に残せる。スマホ同士の自動同期はサーバーが無いため不可（締めのLINE報告取り込みが同期の道）。
      v120 監査3回目（パターン3：異常値・境界値）の直し: 合計0円以下では会計できない・品名が空／価格がマイナスの品目は入れられない・延長の個数は＋で増やせない（延長ボタンだけ。回数・時間・人数の上限を守る）・チャージは人数分より増やせない・キープ代の戻しで99個を超えない・預かり金と金額電卓は9桁まで入る（大きな合計でも会計・締めができる）・メニュー名を空にできない・名前なし／同名の給料は締めの要確認に出す・CSVでメモが数式として開かない・文字入力は100文字まで。
-     従業員に渡す本物のURLは DIST_URL117、練習用は DIST_URL117+assets / practice.html。版表示は APP_VER123 を正とする。
-     assets / index.html はオフライン用に同じ内容を置くコピー（manifest の href だけ違う）。assets / practice.html も同じ内容のコピー（練習用manifest・名前・アイコンだけ違う）。
-     版を上げるときは APP_VER123・<title>・assets / sw.js のキャッシュ名・assets / manifest.json と assets / manifest-practice.json の name を同じ版にそろえ、assets / index.html と assets / practice.html にも同じ内容を置くこと。本物の記録は同じスマホ内（localStorage＋IndexedDBの二重保存）で共通。練習用の記録は本物と別の保存先で、本物には入らない。 -->
+     スタッフに渡す本物のURLは STAFF_URL152（DIST_URL117+assets / staff.html）、練習用は DIST_URL117+assets / practice.html。オーナー用は assets / owner.html。版表示は APP_VER123 を正とする。
+     assets / index.html はオフライン用に同じ内容を置くコピー（manifest の href だけ違う）。assets / owner.html・assets / staff.html・assets / practice.html も同じ内容のコピー（manifest・名前・色・アイコンだけ違う）。
+     版を上げるときは APP_VER123・<title>・assets / sw.js のキャッシュ名・assets / manifest.json（オーナー用）・assets / manifest-staff.json（スタッフ専用）と assets / manifest-practice.json（練習用）の name を同じ版にそろえ、assets / index.html・assets / owner.html・assets / staff.html・assets / practice.html にも同じ内容を置くこと。本物の記録は同じスマホ内（localStorage＋IndexedDBの二重保存）で共通。練習用の記録は本物と別の保存先で、本物には入らない。 -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BAR INFINITY 練習用レジ v151</title>
+<title>BAR INFINITY 練習用レジ v152</title>
 <link rel="manifest" href="manifest-practice.json">
 <meta name="theme-color" content="#0b3d2e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46,7 +47,7 @@
 <meta name="apple-mobile-web-app-title" content="練習用レジ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-practice-180.png">
-<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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表のファイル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">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-practice-192.png">
 <style>
 /* v55（項目41）: テーマは3種。発光・グラデーションは最小限、枠は1px薄線 */
 :root{
@@ -594,6 +595,10 @@ header{padding:10px 70px 10px 14px} /* v115: ？ボタンに小文字が隠れ�
 .panel{padding:12px;gap:8px}
 .namechips:empty{display:none}
 .practice-banner124{position:sticky;top:0;z-index:60;background:#0b6b4f;color:#fff;font-weight:900;font-size:1.05rem;text-align:center;padding:10px 12px;line-height:1.4}
+.role-banner152{position:sticky;top:0;z-index:60;font-weight:900;font-size:1.5rem;text-align:center;padding:12px;line-height:1.3;letter-spacing:.05em} /* v152: どっちか大きく分かる帯 */
+.role-owner152{background:#f2c94c;color:#000000} /* v152: オーナー用は黒と金 */
+.role-staff152{background:#155eaa;color:#ffffff} /* v152: スタッフ専用は青 */
+body.staff152 header{background:#123a6d}
 body.practice124 header{background:#0b3d2e}
 
 /* v126 スタッフ目線のシンプル化 */
@@ -790,6 +795,24 @@ body.setup146 .stepguide126 button.on{animation:none}
 /* v124 練習用: practice.html（または ?practice=1）で開いたら練習用。
    保存する所を本物と完全に分け、練習の記録が本物に入らないようにする。 */
 var PRACTICE124=/\/practice\.html$/.test(location.pathname)||/[?&]practice=1(?:&|$)/.test(location.search)||/(?:^#|&)practice(?:=1)?(?:&|$)/.test(location.hash); /* v150: 同じページの #practice でも練習用（別ページが開けない開き方でも開ける） */
+/* v152: スタッフ専用は staff.html（または #staff）。今までの配布先（moaicho-okinawa.github.io）から
+   開いたスマホは、前のアイコンのままでもスタッフ専用として出す。オーナー用は owner.html とこのページ。
+   名前と色だけの区別で、記録の保存する所・計算・合言葉・LINE報告は今までどおり同じ。 */
+var STAFF152=!PRACTICE124 && (/\/staff\.html$/.test(location.pathname)||/[?&]staff=1(?:&|$)/.test(location.search)||/(?:^#|&)staff(?:=1)?(?:&|$)/.test(location.hash)||(location.hostname==='moaicho-okinawa.github.io' && !/\/owner\.html$/.test(location.pathname)));
+function roleName152(){ return PRACTICE124? '練習用レジ' : (STAFF152? 'スタッフ専用' : 'オーナー用'); }
+function applyRoleHead152(){
+document.title='BAR INFINITY '+roleName152()+' '+APP_VER123;
+document.body.classList.toggle('staff152', !!STAFF152 && !PRACTICE124);
+document.body.classList.toggle('owner152', !STAFF152 && !PRACTICE124);
+var mt152=document.querySelector('meta[name="theme-color"]'); if(mt152) mt152.setAttribute('content', PRACTICE124? '#0b3d2e' : (STAFF152? '#123a6d' : '#000000'));
+var ma152=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(ma152) ma152.setAttribute('content', roleName152());
+if(/^https?:$/.test(location.protocol)){
+var base152=/\/assets\//.test(location.pathname)? '' : 'assets/';
+var mf152=document.querySelector('link[rel="manifest"]'); if(mf152) mf152.setAttribute('href', base152+(PRACTICE124? 'manifest-practice.json' : (STAFF152? 'manifest-staff.json' : 'manifest.json')));
+var ai152=document.querySelector('link[rel="apple-touch-icon"]'); if(ai152) ai152.setAttribute('href', base152+(PRACTICE124? 'icon-practice-180.png' : (STAFF152? 'icon-staff-180.png' : 'icon-180.png')));
+var fi152=document.querySelector('link[rel="icon"]'); if(fi152) fi152.setAttribute('href', base152+(PRACTICE124? 'icon-practice-192.png' : (STAFF152? 'icon-staff-192.png' : 'icon-192.png')));
+}
+}
 var KEY=PRACTICE124? 'barinf.denpyo.practice.v1' : 'barinf.denpyo.v1', PREV=KEY+'.prev';
 /* v150: 練習用・本物・ホーム画面用ページへの行き方。別ファイルへのリンクは、
    1つのファイルで開いたときに長い文字（data:...）になって開けないため使わない。
@@ -825,9 +848,7 @@ if(bc121){ try{ bc121.close(); }catch(e){} bc121=null; }
 PRACTICE124=toPractice;
 KEY=PRACTICE124? 'barinf.denpyo.practice.v1' : 'barinf.denpyo.v1'; PREV=KEY+'.prev';
 document.body.classList.toggle('practice124', PRACTICE124);
-document.title=(PRACTICE124? 'BAR INFINITY 練習用レジ ' : 'BAR INFINITY 売上伝票 ')+APP_VER123;
-var mt151=document.querySelector('meta[name="theme-color"]'); if(mt151) mt151.setAttribute('content', PRACTICE124? '#0b3d2e' : '#000000');
-var ma151=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(ma151) ma151.setAttribute('content', PRACTICE124? '練習用レジ' : '売上伝票');
+applyRoleHead152(); /* v152: 練習用から戻ったら、オーナー用／スタッフ専用の名前と色に戻す */
 try{ if(window.BroadcastChannel){ bc121=new BroadcastChannel(PRACTICE124? 'barinf-denpyo-practice-v124' : 'barinf-denpyo-v121'); bc121.onmessage=function(){ reloadExternal109(); }; } }catch(e){ bc121=null; }
 /* アドレスの #practice は、付けられる開き方のときだけ合わせる（content://等では触らない） */
 try{ history.replaceState(null,'', PRACTICE124? '#practice' : location.pathname+location.search); }catch(e){}
@@ -838,14 +859,14 @@ initIdb121();
 render(); window.scrollTo(0,0);
 try{ checkTimerSounds(); }catch(e){}
 try{ checkCloseGate(); }catch(e){}
-toast(PRACTICE124? '🟢 練習用レジを開きました。本物の売上には入りません' : '本物のレジに戻りました');
+toast(PRACTICE124? '🟢 練習用レジを開きました。本物の売上には入りません' : (STAFF152? '🔵 スタッフ専用に戻りました' : '👑 オーナー用に戻りました'));
 }
 function openPractice150(){ switchMode151(true); }
 function openReal150(){ switchMode151(false); }
 function openHomePage150(){
 if(!/^https?:$/.test(location.protocol)){ addToHome(); return; } /* v151: 開けない開き方（content://等）では、無反応・文字だけにせず案内画面を出す */
 try{ save(); }catch(e){}
-location.assign('assets/'+'index.html'); /* v150: 1つのファイルで開いたときに長い文字に置き換わらない組み立て方 */
+location.assign('assets/'+(STAFF152? 'staff.html' : 'owner.html')); /* v152: ホーム画面用ページも、オーナー用（金）とスタッフ専用（青）で分ける */
 }
 function openLine150(text){
 var w150=null;
@@ -855,11 +876,11 @@ if(!w150) copyReportText(text,'LINEを開けなかったので、文をコピー
 if(PRACTICE124) document.body.classList.add('practice124');
 /* v117 配布の一本化（v114から継続）: 版表示と、スタッフに渡すアドレスはここだけを正とする。
    ほかのアドレス（ホーム画面用ページ等）はスタッフに渡さない。 */
-var APP_VER123='v151';
+var APP_VER123='v152';
 var DIST_URL117='https://moaicho-okinawa.github.io/barinf-denpyo/';
+var STAFF_URL152=DIST_URL117+'assets/'+'staff.html'; /* v152: スタッフに渡すアドレス。青い「スタッフ専用」アイコンで追加できる */
 var PRACTICE_URL124=DIST_URL117+'assets/'+'practice.html'; /* v124 練習用のアドレス。v150: 1つのファイルで開いたときに表示・コピー・LINE送信へ長い文字が混ざらない組み立て方（アドレス自体は今までと同じ） */
-document.title=(PRACTICE124? 'BAR INFINITY 練習用レジ ' : 'BAR INFINITY 売上伝票 ')+APP_VER123;
-if(PRACTICE124){ var mt150=document.querySelector('meta[name="theme-color"]'); if(mt150) mt150.setAttribute('content','#0b3d2e'); var ma150=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(ma150) ma150.setAttribute('content','練習用レジ'); } /* v150: #practice で開いたときも緑・練習用の名前 */
+applyRoleHead152(); /* v152: オーナー用（金）・スタッフ専用（青）・練習用（緑）の名前と色 */
 var DEFAULT_MENU=[
 {name:'チャージ', price:300},
 {name:'ビール', price:700},
@@ -9139,7 +9160,7 @@ lines=[
 }
 var kids=[h('h3',{text:'ホーム画面に追加する方法'})];
 lines.forEach(function(t){ kids.push(h('div',{class:'help-line', text:t})); });
-kids.push(h('div',{class:'hint',text:PRACTICE124? '追加したら、電波のある所で一度アイコンから開いてください。その後は電波が無くても開けます。アイコンの名前は「練習用レジ」になります。本物の「売上伝票」とは別のアイコンです。' : '追加したら、電波のある所で一度アイコンから開いてください。その後は電波が無くても開けます。うまくいかないときは、設定の「ホーム画面用のページを開く」から開いたページを追加してください。'})); /* v124 */
+kids.push(h('div',{class:'hint',text:PRACTICE124? '追加したら、電波のある所で一度アイコンから開いてください。その後は電波が無くても開けます。アイコンの名前は「練習用レジ」（緑）になります。オーナー用（金）・スタッフ専用（青）とは別のアイコンです。' : (STAFF152? '追加したら、電波のある所で一度アイコンから開いてください。その後は電波が無くても開けます。アイコンの名前は「スタッフ専用」（青）になります。オーナー用（金）とは別のアイコンです。前のアイコンが残っていたら消してください。' : '追加したら、電波のある所で一度アイコンから開いてください。その後は電波が無くても開けます。アイコンの名前は「オーナー用」（黒と金）になります。スタッフ専用（青）とは別のアイコンです。うまくいかないときは、設定の「ホーム画面用のページを開く」から開いたページを追加してください。')})); /* v152 */
 var back=null;
 kids.push(h('button',{class:'primary', text:'閉じる', onclick:function(){ if(back) back.remove(); }}));
 back=modal(kids);
@@ -9161,7 +9182,7 @@ openHomeGuide();
    一度開いて準備が終われば、電波が無くてもアイコンから開ける。
    対応していない環境では、無理に登録せず状態だけ知らせる。 */
 var offlineState111='checking';
-function inAssetsPage112(){ return /\/assets\/(index\.html|practice\.html)?$/.test(location.pathname); } /* v124 練習用ページもホーム画面用 */
+function inAssetsPage112(){ return /\/assets\/(index\.html|owner\.html|staff\.html|practice\.html)?$/.test(location.pathname); } /* v152 */ /* v124 練習用ページもホーム画面用 */
 function offlineStatusText111(){
 if(offlineState111==='ready') return '電波がなくても開ける準備：できています。電波が無くても、ホーム画面のアイコンから開けます。';
 if(offlineState111==='prepared112') return '電波がなくても開ける準備：ホーム画面用ページの準備ができました。下の「ホーム画面用のページを開く」を押して、そのページをホーム画面に追加してください。追加後は電波が無くてもアイコンから開けます。';
@@ -9628,7 +9649,7 @@ p.appendChild(h('button',{class:'primary big110', id:'practiceMonthBtn125', text
 p.appendChild(h('div',{class:'hint',text:'昨日までの30日分を、いろんなお客さん・ツケと返済・仕入れ・給料・休みの日・合わない分の日まで入れて、締めまで終わった状態にします。今の練習用の記録とは置き換わります。本物のレジには入りません。'})); /* v125 */
 var seeded125=practiceMonthSummary125(); if(seeded125) p.appendChild(h('div',{class:'hint', id:'practiceMonthSummary125', text:seeded125})); /* v125 */
 p.appendChild(h('button',{class:'primary big110', text:'ホーム画面に追加する方法', onclick:function(){ addToHome(); }}));
-p.appendChild(h('div',{class:'hint',text:'ホーム画面に追加すると「練習用レジ」という緑のアイコンができます。本物の「売上伝票」とは別のアイコンなので、間違えにくくなります。'}));
+p.appendChild(h('div',{class:'hint',text:'ホーム画面に追加すると「練習用レジ」という緑のアイコンができます。オーナー用（金）・スタッフ専用（青）とは別のアイコンなので、間違えにくくなります。'})); /* v152 */
 p.appendChild(h('button',{class:'big110', text:'練習を最初からやり直す', onclick:function(){
 ask('練習を最初からやり直しますか','練習用の記録だけを消して、最初の状態に戻します。本物のレジの記録は消えません。','最初からやり直す',function(){
 try{ localStorage.removeItem(KEY); localStorage.removeItem(PREV); }catch(e){}
@@ -9643,7 +9664,7 @@ p.appendChild(h('button',{class:'big110', text:'本物のレジを開く', oncli
 p.appendChild(h('div',{class:'hint',text:'スタッフの練習用です。本物とそっくり同じ画面で、伝票・会計・締め・ツケを練習できます。記録は本物と別に保存されるので、本物の売上には入りません。LINE報告も実際には送りません。'}));
 p.appendChild(h('div',{class:'hint',text:'練習用を開くと、設定の「練習用レジ（スタッフ用）」に「1ヶ月分を入れて試す」ボタンがあります。30日分のいろんなお客さんの記録を入れて、月まとめやツケの残りを試せます。'})); /* v125 */
 p.appendChild(h('button',{class:'primary big110', text:'練習用レジを開く', onclick:function(){ openPractice150(); }})); /* v150: 同じページで開く。長い文字は出ない */
-p.appendChild(h('div',{class:'hint',text:'練習用を開いてホーム画面に追加すると、本物の「売上伝票」とは別の「練習用レジ」アイコンができます。スタッフに渡すアドレスは下の1つです。'}));
+p.appendChild(h('div',{class:'hint',text:'練習用を開いてホーム画面に追加すると、オーナー用（金）・スタッフ専用（青）とは別の「練習用レジ」（緑）アイコンができます。スタッフに渡す練習用のアドレスは下の1つです。'})); /* v152 */
 p.appendChild(h('div',{class:'hint',style:'word-break:break-all;font-weight:700',text:PRACTICE_URL124}));
 p.appendChild(h('button',{class:'primary big110', text:'LINEで練習用を送る', onclick:function(){
 var text='お店の練習用レジ（'+APP_VER123+'）です。本物とは別で、練習しても本物の売上には入りません。\n開いて、右上の「︙」→「アプリをインストール」（無ければ「ホーム画面に追加」）で置いてください。緑の「練習用レジ」というアイコンができます。\n暗証番号を聞かれたら「0000」です。\n'+PRACTICE_URL124;
@@ -9807,20 +9828,20 @@ var beforePin113=snapshot113(); var rc90c=pinSet90(setInp.value); if(!commitOrRo
 wrap.appendChild(pp);
 
 var shp=h('div',{class:'panel'},[ h('h2',{text:'スタッフにレジを渡す'})]);
-shp.appendChild(h('div',{class:'lead146',text:'渡すのは、下のアドレス1つだけです。ほかのアドレスは渡さないでください。'})); /* v146 */
-shp.appendChild(h('div',{class:'hint',style:'word-break:break-all;font-weight:700',text:DIST_URL117}));
-shp.appendChild(h('div',{class:'hint',text:'今の版は '+APP_VER123+' です。スタッフの画面の上も、同じ版か見てください。違うときは、このアドレスから開き直してください。'}));
+shp.appendChild(h('div',{class:'lead146',text:'渡すのは、下のアドレス1つだけです。青い「スタッフ専用」アイコンになります。オーナー用（黒と金）とは別です。ほかのアドレスは渡さないでください。'})); /* v152 */
+shp.appendChild(h('div',{class:'hint',style:'word-break:break-all;font-weight:700',text:STAFF_URL152})); /* v152 */
+shp.appendChild(h('div',{class:'hint',text:'今の版は '+APP_VER123+' です。スタッフの画面の上に青く「スタッフ専用」と大きく出て、版も同じか見てください。違うときは、このアドレスから開き直してください。前のアイコンが残っていたら、消してこのアドレスから入れ直してください（記録は消えません）。'})); /* v152 */
 shp.appendChild(h('div',{class:'guide-steps146'},[h('div',{text:'1. 下のボタンで、レジを送る'}),h('div',{text:'2. 合言葉も渡す（下のボタン）'})]));
 shp.appendChild(h('button',{class:'primary big110', text:'LINEでレジを送る', onclick:function(){
-var text='お店の売上伝票アプリ（'+APP_VER123+'）です。開いて、右上の「︙」→「アプリをインストール」（無ければ「ホーム画面に追加」）で置いてください。\n開いたら、画面の上に「'+APP_VER123+'」と出ているか確認してください。違う版が出ていたら、オーナーに教えてください。\n'+DIST_URL117;
+var text='お店のスタッフ専用レジ（'+APP_VER123+'）です。開いて、右上の「︙」→「アプリをインストール」（無ければ「ホーム画面に追加」）で置いてください。青い「スタッフ専用」アイコンができます。\n開いたら、画面の上に青く「スタッフ専用」と大きく出て、「'+APP_VER123+'」と出ているか確認してください。違うときは、オーナーに教えてください。前のアイコンが残っていたら消してください。\n'+STAFF_URL152;
 openLine150(text);
 }}));
-shp.appendChild(h('button',{class:'big110', text:'アドレスをコピーする', onclick:function(){ copyReportText(DIST_URL117,'アドレスをコピーしました'); }}));
+shp.appendChild(h('button',{class:'big110', text:'スタッフ専用のアドレスをコピーする', onclick:function(){ copyReportText(STAFF_URL152,'スタッフ専用のアドレスをコピーしました'); }})); /* v152 */
 shp.appendChild(h('button',{class:'big110', text:'合言葉の案内を開く', onclick:function(){ openShopGuide146(); }})); /* v146 */
 wrap.appendChild(shp);
 
 var hsp=h('div',{class:'panel'},[ h('h2',{text:'ホーム画面に追加'})]);
-hsp.appendChild(h('div',{class:'hint',text:'ホーム画面に置くと、次からアイコンを押すだけですぐ開けます。追加したら電波のある所で一度開いてください。その後は電波が無くても開けます。'}));
+hsp.appendChild(h('div',{class:'hint',text:PRACTICE124? 'ホーム画面に置くと、緑の「練習用レジ」アイコンができます。追加したら電波のある所で一度開いてください。その後は電波が無くても開けます。' : (STAFF152? 'ホーム画面に置くと、青い「スタッフ専用」アイコンができます。オーナー用（黒と金）とは別です。追加したら電波のある所で一度開いてください。その後は電波が無くても開けます。前のアイコンが残っていたら消してください。' : 'ホーム画面に置くと、黒と金の「オーナー用」アイコンができます。スタッフ専用（青）とは別です。追加したら電波のある所で一度開いてください。その後は電波が無くても開けます。')})); /* v152 */
 hsp.appendChild(h('div',{class:'hint', id:'offlineStatus111', text:offlineStatusText111()}));
 hsp.appendChild(h('button',{class:'primary', text:'ホーム画面に追加する方法', onclick:function(){ addToHome(); }}));
 if(!inAssetsPage112()){
@@ -9829,7 +9850,7 @@ hsp.appendChild(h('button',{class:'big110', text:'本物のレジを開く', onc
 hsp.appendChild(h('div',{class:'hint',text:'今は練習用です。この画面をホーム画面に追加すると、緑の「練習用レジ」アイコンができます。'}));
 }else{
 hsp.appendChild(h('button',{class:'big110', text:'ホーム画面用のページを開く', onclick:function(){ openHomePage150(); }}));
-hsp.appendChild(h('div',{class:'hint',text:'電波が無い所でも開けるのは、ホーム画面用ページから追加したアイコンです。記録は今のページと共通なので、そのまま使えます。このページのアドレスはスタッフに渡さないでください（渡すのは「スタッフにレジを渡す」のアドレスだけです）。'}));
+hsp.appendChild(h('div',{class:'hint',text:'電波が無い所でも開けるのは、ホーム画面用ページから追加したアイコンです。記録は今のページと共通なので、そのまま使えます。オーナー用のアドレスはスタッフに渡さないでください（渡すのは「スタッフにレジを渡す」の青いスタッフ専用アドレスだけです）。'})); /* v152 */
 }
 }
 hsp.appendChild(h('button',{text:'電波がなくても開けるように準備する', onclick:function(){
@@ -9980,7 +10001,7 @@ if(keep124.indexOf(h2p.textContent)<0) wrap.removeChild(ch);
 if(!pinIsSet()) settingsOpen['オーナーだけの暗証番号']=true; /* v113: 初回は暗証番号を決める欄を開いて出す */
 applySettingsFolds(wrap);
 if(!PRACTICE124 && !loadBroken59) wrap.insertBefore(startGuidePanel146(), wrap.firstChild); /* v146: 次にやること1つだけ一番上に */
-wrap.appendChild(h('div',{class:'credit',text:(PRACTICE124? 'BAR INFINITY 練習用レジ ' : 'BAR INFINITY 売上伝票 ')+APP_VER123+' ・ © 2026 陽'})); /* v124 */
+wrap.appendChild(h('div',{class:'credit',text:'BAR INFINITY '+roleName152()+' '+APP_VER123+' ・ © 2026 陽'})); /* v152 */
 return wrap;
 }
 
@@ -10047,8 +10068,8 @@ root.innerHTML='';
 var today129=todaySales(); /* v129 き: 今日の売上をすぐ見える所に */
 var unpaidTotal129=0; (S.slips||[]).forEach(function(sl129){ unpaidTotal129+=slipTotal(sl129); });
 var head=h('header',{},[
-h('h1',{},['🎯 BAR ', h('span',{class:'inf',text:'INFINITY'}), PRACTICE124? ' 練習用レジ' : ' 売上伝票']), /* v124 */
-h('small',{text:(bizDate()!==todayStr()? '営業日 '+fmtDate(bizDate())+'（今日 '+fmtDate(todayStr())+'）' : fmtDate(bizDate()))+' ・ '+APP_VER123+(PRACTICE124? ' ・ 練習用' : '')}), /* v149: 1行に */
+h('h1',{},['🎯 BAR ', h('span',{class:'inf',text:'INFINITY'}), ' '+roleName152()]), /* v152 */
+h('small',{text:(bizDate()!==todayStr()? '営業日 '+fmtDate(bizDate())+'（今日 '+fmtDate(todayStr())+'）' : fmtDate(bizDate()))+' ・ '+APP_VER123}), /* v152: どっちかは上の大きな帯と題名で出す */
 h('div',{class:'today129',id:'todaySales129'},[
 h('span',{class:'today-main129',text:'💰 今日の売上 '+yen(today129.total)+'（'+today129.count+'件）'}),
 h('span',{class:'today-sub129',text: unpaidTotal129>0? ('まだ会計してない '+yen(unpaidTotal129)) : '未会計なし'}),
@@ -10056,8 +10077,10 @@ h('span',{class:'saved129'+((lastSaveOk&&!loadBroken59)?'':' ng129'),text:(lastS
 ]),
 h('button',{class:'helpbtn','aria-label':'使い方',text:'使い方', onclick:function(){ openHelp(); }}) /* v126 */
 ]);
+/* v152: 画面の一番上に、どっちか大きく出す（オーナー用=金／スタッフ専用=青／練習用=緑） */
+if(PRACTICE124) root.appendChild(h('div',{class:'practice-banner124', id:'practiceBanner124', text:'🟢 練習用です。本物の売上には入りません'}));
+else root.appendChild(h('div',{class:'role-banner152 '+(STAFF152? 'role-staff152' : 'role-owner152'), id:'roleBanner152', text: STAFF152? '🔵 スタッフ専用' : '👑 オーナー用'}));
 root.appendChild(head);
-if(PRACTICE124) root.appendChild(h('div',{class:'practice-banner124', id:'practiceBanner124', text:'🟢 練習用です。本物の売上には入りません'})); /* v124 常に見える帯 */
 /* v145: 暗証番号未設定の帯はスタッフ側に出さない（設定のオーナー側に残す）。お店の合言葉の帯は今までどおり */
 if(!loadBroken59 && !shopKeyValid110(S.shopKey110)){
 var sb116=h('div',{class:'warn unsent-red63 pin-jump135', id:'shopKeyBanner116', onclick:function(){ openShopCode138(); }}); /* v146: 貼る画面へ直行せず、オーナー/スタッフを選ぶ案内を開く */

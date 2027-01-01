@@ -1,9 +1,9 @@
-/* BAR INFINITY 売上伝票・練習用レジ オフライン用（v151）
+/* BAR INFINITY オーナー用・スタッフ専用・練習用レジ オフライン用（v152）
    assets/sw.js として置き、ホーム画面のアイコンからは
    assets/index.html（本体と同じ内容のコピー）を開く。
    一度開いて準備が終われば、電波が無くても開ける。
    保存する物は、このフォルダ（assets/）の中の物だけにそろえる。 */
-var CACHE117 = 'barinf-denpyo-v151';
+var CACHE117 = 'barinf-denpyo-v152';
 /* v122: レジ自身の保存はこの名前で始まる物だけ。同じドメインにある
    他のアプリ（模合帳など）の保存は、更新の掃除でも読み出しでも触らない。 */
 var CACHE_PREFIX122 = 'barinf-denpyo-';
@@ -21,8 +21,8 @@ self.addEventListener('install', function (e) {
       /* v117: 画面本体と manifest が保存できなければ準備完了にしない
          （「準備できています」と出たのにオフラインで開けないのを防ぐ）。
          アイコンだけは、無くても開けるので失敗を許す。 */
-      var essential = ['./', 'index.html', 'manifest.json', 'practice.html', 'manifest-practice.json'].map(scopeUrl117); /* v124 練習用もオフラインで開けるように */
-      var optional = ['icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon-practice-180.png', 'icon-practice-192.png', 'icon-practice-512.png', 'icon-practice-maskable-512.png']
+      var essential = ['./', 'index.html', 'owner.html', 'manifest.json', 'staff.html', 'manifest-staff.json', 'practice.html', 'manifest-practice.json'].map(scopeUrl117); /* v152 オーナー用・スタッフ専用・練習用もオフラインで開けるように */
+      var optional = ['icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon-staff-180.png', 'icon-staff-192.png', 'icon-staff-512.png', 'icon-staff-maskable-512.png', 'icon-practice-180.png', 'icon-practice-192.png', 'icon-practice-512.png', 'icon-practice-maskable-512.png']
         .map(scopeUrl117);
       return Promise.all(essential.map(function (u) { return cache.add(u); }))
         .then(function () {
@@ -51,9 +51,11 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return; /* LINEなど外部はそのまま */
   if (req.mode === 'navigate') {
-    /* v124: 練習用（practice.html）と本物（index.html）を混ぜない。
+    /* v152: オーナー用（owner.html）・スタッフ専用（staff.html）・練習用（practice.html）を混ぜない。
        保存もオフライン表示も、開いたページ自身の分だけを使う。 */
-    var page124 = /\/practice\.html$/.test(url.pathname) ? 'practice.html' : 'index.html';
+    var page124 = /\/practice\.html$/.test(url.pathname) ? 'practice.html'
+      : /\/staff\.html$/.test(url.pathname) ? 'staff.html'
+      : /\/owner\.html$/.test(url.pathname) ? 'owner.html' : 'index.html';
     /* 画面は新しい方を優先し、電波が無ければ保存済みを開く。
        v117: 電波が弱くて返事が遅いときは4秒で保存済みに切り替える
        （店の入口で真っ白のまま待たせない）。新しい画面の保存は
