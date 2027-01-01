@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<!-- v152 オーナー用とスタッフ専用を、ホーム画面の名前・アイコンと画面の上の大きな帯で分かるようにした: オーナー用は黒と金（王・「オーナー用」）、スタッフ専用は青（ス・「スタッフ専用」）、練習用は今までどおり緑（練・「練習用レジ」）。スタッフに渡すアドレスは assets / staff.html（青いアイコンで追加できる）。今までの配布先アドレス・ホーム画面用ページから開いたスマホは、そのままスタッフ専用として出す（入れ直さなくても画面の帯は青い「スタッフ専用」になる。アイコンも青にしたいときは、前のアイコンを消して新しいアドレスから入れ直す）。オーナー用はこのページと assets / owner.html。記録の保存する所・計算・合言葉・LINE報告の中身は変更なし（名前と色だけ）。
+<!-- v155 スタッフ専用に要らないものを全部消した: 合言葉を作る・変える・表示する・コピーする・送る、暗証番号を決める・変える（文を貼る所も）、スタッフにレジを渡すアドレス、オーナーだけの画面への入口（設定・履歴・締め・ツケ・伝票の鍵／暗証番号の入口）をスタッフ専用に出さない。合言葉を入れる所と、伝票・会計・締め・ツケ・練習用などスタッフが使うものは残した。オーナー用は今までどおり。記録・計算・合言葉・LINE報告の中身は変更なし。
+     v154 オーナーがスタッフに渡すアドレスを間違えないようにした: オーナー用の設定「スタッフにレジを渡す」では「渡すのは青いスタッフ専用だけ。黒と金のオーナー用は渡さない」と大きく書き、青いスタッフ専用のアドレス1つだけを大きな青い枠で出す。コピーもLINE送信もそのアドレスだけ（オーナー用のアドレスは渡す画面に出さない）。スタッフ専用の画面では、渡すアドレス自体（スタッフ専用・練習用の表示／コピー／LINE送信）を出さない。記録・計算・合言葉・LINE報告の中身は変更なし。
+     v153 スタッフ専用では合言葉を作れないようにした: 合言葉の案内は、スタッフ専用では「スタッフです（合言葉を入れる）」だけを大きく出し、「オーナーです（合言葉を作って渡す）」は出さない。設定のはじめにやること・スタッフのスマホのはじめ方・オーナーだけの暗証番号の所・上の帯でも、スタッフ専用では合言葉の表示・コピー・LINE送信・新しい合言葉・暗証番号の直接作成（合言葉ができてしまう）を出さず、入れる所だけ出す。「スタッフにレジを渡す」もスタッフ専用では出さない。オーナー用では今までどおり合言葉を作って渡せる。記録・計算・合言葉・LINE報告の中身は変更なし。
+     v152 オーナー用とスタッフ専用を、ホーム画面の名前・アイコンと画面の上の大きな帯で分かるようにした: オーナー用は黒と金（王・「オーナー用」）、スタッフ専用は青（ス・「スタッフ専用」）、練習用は今までどおり緑（練・「練習用レジ」）。スタッフに渡すアドレスは assets / staff.html（青いアイコンで追加できる）。今までの配布先アドレス・ホーム画面用ページから開いたスマホは、そのままスタッフ専用として出す（入れ直さなくても画面の帯は青い「スタッフ専用」になる。アイコンも青にしたいときは、前のアイコンを消して新しいアドレスから入れ直す）。オーナー用はこのページと assets / owner.html。記録の保存する所・計算・合言葉・LINE報告の中身は変更なし（名前と色だけ）。
      v151 練習用が実機（content://media/ でファイルを開く形）でも開けない問題を直した: v150の「#practiceを付けて開き直す（reload）」は、content:// では開き直し自体ができないため、ページを移らず・開き直さず、その場で本物⇔練習用を切り替える形にした（保存する所・二重保存・別タブ通知は今までどおり本物と別。切り替え前に今の記録を保存し、保存できないときは切り替えず知らせる）。同じような所も全部調べ、ホーム画面用ページが開けない開き方では案内画面を出す、表・控えのファイル保存ができないときは文をコピーできる、控えファイルを選ぶ欄は画面に置いてから開く、ようにした。記録・計算・合言葉・LINE報告の中身は変更なし。
      v150 練習用が開けない問題を直した: 練習用は別ページ（assets / practice.html）へのリンクをやめ、同じページを #practice で開き直す形にした（保存する所は今までどおり本物と別）。1つのファイルで開いたとき、練習用のアドレス表示・コピー・LINE送信に長い文字（data:...）が混ざらないよう、アドレスの組み立て方も直した。同じような所を全部調べ、ホーム画面用ページ・本物のレジへの戻り方、LINEが開けないとき（文をコピーして知らせる）、コピーできないとき（文を出して長押しコピー）、表・控えのダウンロード（保存できたか確認）、LINE報告の長い文（ボタンが下に隠れないよう枠内スクロール）も直した。記録・計算・合言葉・LINE報告の中身は変更なし。
      v149 監査して直した: ①暗証番号が未設定のスマホでスタッフが最初の暗証番号を作れないようにした。合言葉が入ったスマホ・記録のあるスマホでは直接決められず、オーナーが自分のスマホ（設定→オーナーだけの暗証番号）で作る「暗証番号を入れる文」を貼ったときだけ入る（文の中に暗証番号そのものは書かれていない）。合言葉を貼る前に作った暗証番号は、別の合言葉を入れたときに消える（記録を作ってから貼っても消える）。何も入っていない新しいスマホだけ、オーナーが最初に直接決められる。「暗証番号を外す」は、外すと二度と決め直せなくなるため消した ②記録の控えと税金の表を出すボタンが壊れていた（言葉の置き換えでURLが「アドレス」になっていた）のを直した。変な言葉「戻すことしました」なども直した ③押せそうで押せなかった所を押せるようにした（注文の−1が0のとき、注文が無いときの「ぴったり／会計」、お金が足りないときの「現金で会計」、延長の人数、伝票の1お金・2注文・3会計）。押すと理由や行き先が出る ④締め・設定で下のボタンに重なっていた浮き「＋伝票」を消した（伝票画面の「＋伝票」はそのまま）。小さいボタン（開く・閉じる等）を52pxにそろえ、締めの進み具合の文字が途中で折れないようにし、上の日付を1行にした。確認画面は「やめる」を先に出す ⑤本物のツケに練習のお客さんを最初から入れないようにした（練習用レジには今までどおり入る。今ある練習記録は消していない）。記録・計算・合言葉・LINE報告の取り込みは変更なし。
@@ -39,15 +42,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BAR INFINITY オーナー用 v152</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
+<title>BAR INFINITY スタッフ専用 v155</title>
+<link rel="manifest" href="manifest-staff.json">
+<meta name="theme-color" content="#123a6d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="オーナー用">
+<meta name="apple-mobile-web-app-title" content="スタッフ専用">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-staff-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-staff-192.png">
 <style>
 /* v55（項目41）: テーマは3種。発光・グラデーションは最小限、枠は1px薄線 */
 :root{
@@ -643,6 +646,9 @@ nav.tabs button.on{box-shadow:inset 0 3px 0 var(--accent)}
 .guide-steps146 div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 textarea.guide-paste146{min-height:140px;font-size:1.1rem}
 .guide-panel146{border:2px solid var(--gold)}
+/* v154 渡すアドレスを間違えない: 大きな注意と、青いスタッフ専用アドレス1つだけを大きく出す */
+.hand-warn154{font-size:1.42rem;font-weight:900;line-height:1.45;color:#fff;background:#123a6d;border:3px solid #60A5FA;border-radius:16px;padding:16px}
+.hand-url154{font-size:1.28rem;font-weight:900;word-break:break-all;line-height:1.55;color:#fff;background:#1D4ED8;border:3px solid #93C5FD;border-radius:16px;padding:16px}
 body.setup146 .stepguide126 span.on{animation:none} /* v146: 合言葉がまだの間は、光る所を案内ボタン1つだけにする */
 .modal .box.calcbox .calc.next127{border-radius:14px}
 .stepguide126 span.on{animation:nextGlow127 1.1s ease-in-out infinite}
@@ -800,6 +806,7 @@ var PRACTICE124=/\/practice\.html$/.test(location.pathname)||/[?&]practice=1(?:&
    名前と色だけの区別で、記録の保存する所・計算・合言葉・LINE報告は今までどおり同じ。 */
 var STAFF152=!PRACTICE124 && (/\/staff\.html$/.test(location.pathname)||/[?&]staff=1(?:&|$)/.test(location.search)||/(?:^#|&)staff(?:=1)?(?:&|$)/.test(location.hash)||(location.hostname==='moaicho-okinawa.github.io' && !/\/owner\.html$/.test(location.pathname)));
 function roleName152(){ return PRACTICE124? '練習用レジ' : (STAFF152? 'スタッフ専用' : 'オーナー用'); }
+function isStaff154(){ return !!(STAFF152&&!PRACTICE124); } /* v155: スタッフ専用判定（練習用は含まない） */
 function applyRoleHead152(){
 document.title='BAR INFINITY '+roleName152()+' '+APP_VER123;
 document.body.classList.toggle('staff152', !!STAFF152 && !PRACTICE124);
@@ -876,7 +883,7 @@ if(!w150) copyReportText(text,'LINEを開けなかったので、文をコピー
 if(PRACTICE124) document.body.classList.add('practice124');
 /* v117 配布の一本化（v114から継続）: 版表示と、スタッフに渡すアドレスはここだけを正とする。
    ほかのアドレス（ホーム画面用ページ等）はスタッフに渡さない。 */
-var APP_VER123='v152';
+var APP_VER123='v155';
 var DIST_URL117='https://moaicho-okinawa.github.io/barinf-denpyo/';
 var STAFF_URL152=DIST_URL117+'assets/'+'staff.html'; /* v152: スタッフに渡すアドレス。青い「スタッフ専用」アイコンで追加できる */
 var PRACTICE_URL124=DIST_URL117+'assets/'+'practice.html'; /* v124 練習用のアドレス。v150: 1つのファイルで開いたときに表示・コピー・LINE送信へ長い文字が混ざらない組み立て方（アドレス自体は今までと同じ） */
@@ -1286,6 +1293,7 @@ h('button',{class:'primary',text:'書き留めました',onclick:function(){ bac
 ],{noBackdropClose:true}); /* v113: 誤タップでコードを失わない */
 }
 function askPinRecovery90(){
+if(isStaff154()){ ownerAsk154('暗証番号を変えること'); return; } /* v155 */
 if(document.querySelector('.modal')) return;
 var codeInp=h('input',{type:'text',inputmode:'numeric',placeholder:'例：1234-5678',class:'amt-inp'});
 var newInp=h('input',{type:'password',inputmode:'numeric',maxlength:8,placeholder:'新しい暗証番号（4〜8桁・8桁がおすすめ）',class:'amt-inp'});
@@ -1402,6 +1410,7 @@ render(); toast('暗証番号が入りました');
 return true;
 }
 function openPinSetupPaste149(after149){
+if(isStaff154()){ ownerAsk154('暗証番号を入れること'); return; } /* v155 */
 if(document.querySelector('.modal')) return;
 var inp=h('textarea',{class:'report-in',placeholder:'オーナーからもらった文を、ここに全部貼ってください'});
 var back=null;
@@ -1416,6 +1425,7 @@ h('button',{class:'big110',text:'やめる',onclick:function(){ back.remove(); }
 ]);
 }
 function openPinSetupMake149(){
+if(isStaff154()){ ownerAsk154('暗証番号の文を作ること'); return; } /* v155 */
 if(document.querySelector('.modal')) return;
 if(!pinIsSet() || !shopKeyValid110(S.shopKey110)){ toast('先に、このスマホで暗証番号と合言葉を決めてください'); return; }
 var pinInp=h('input',{type:'password',inputmode:'numeric',maxlength:8,placeholder:'暗証番号',class:'amt-inp'});
@@ -3367,11 +3377,12 @@ var bkL113=null;
 bkL113=modal([
 h('h3',{text:'古い形の合わせる文です'}),
 h('div',{style:'white-space:pre-line;line-height:1.6',text:'この合わせる文にはお店の合言葉の確認が付いていません。\n入れるには、オーナーが暗証番号を決めてから、暗証番号を入れる必要があります。\n\nおすすめ：送った人に、お店の合言葉が入ったスマホで合わせる文を出し直してもらってください。そうすれば暗証番号なしで入れられます。'}),
-h('button',{class:'primary big110',text:'暗証番号を決める所へ →',onclick:function(){ bkL113.remove(); goPinSetup135(); }}), /* v138 */
+isStaff154()? h('div',{class:'hint',text:'スタッフ専用では入れられません。送った人に、お店の合言葉が入ったスマホで合わせる文を出し直してもらってください。'}) : h('button',{class:'primary big110',text:'暗証番号を決める所へ →',onclick:function(){ bkL113.remove(); goPinSetup135(); }}), /* v138・v155 */
 h('button',{class:'big110',text:'あとで',onclick:function(){ bkL113.remove(); }})
 ]);
 return;
 }
+if(isStaff154()){ ownerAsk154('古い形の合わせる文を入れること'); return; } /* v155 */
 var pinInp113=h('input',{type:'password',inputmode:'numeric',maxlength:8,placeholder:'暗証番号',class:'amt-inp'});
 var bkP113=null;
 bkP113=modal([
@@ -3940,7 +3951,7 @@ sp113.appendChild(h('button',{class:'primary',text:'合わせる文を入れる'
 }
 wrap.appendChild(sp113);
 }
-if(!staff){
+if(!staff && !isStaff154()){ /* v155: スタッフ専用ではオーナーだけの画面を出さない */
 var op=h('div',{class:'panel'});
 op.appendChild(h('h2',{text:'オーナーだけ'}));
 if(!tsukeOwnerUnlocked91){
@@ -4717,7 +4728,28 @@ return true;
 }
 /* 暗証番号がまだ決まっていない間は、全削除・戻すこと・出すことなどを止める。
    記録が壊れて読めないときだけ、戻すことのために通す。 */
+function ownerAsk154(label){ /* v155: スタッフ専用では暗証番号の入口を出さず、オーナーに聞く案内だけ出す */
+if(document.querySelector('.modal')) return;
+var backA154=null;
+backA154=modal([
+h('h3',{text:'オーナーに聞いてください'}),
+h('div',{class:'lead146',style:'white-space:pre-line',text:label+'は、スタッフ専用ではできません。\nそのままにして、オーナーに聞いてください。'}),
+h('button',{class:'primary big110 next127', text:'わかりました', onclick:function(){ backA154.remove(); }})
+]);
+}
 function guardPinSet109(label){
+if(isStaff154()){ /* v155: スタッフ専用では暗証番号を決める・文を貼る入口を出さない。合言葉がまだのときだけ入れる所へ */
+if(!shopKeyValid110(S.shopKey110) && !document.querySelector('.modal')){
+var backS154=null;
+backS154=modal([
+h('h3',{text:'先に、合言葉を入れてください'}),
+h('div',{class:'lead146',style:'white-space:pre-line',text:label+'は、スタッフ専用ではできません。\n先に、オーナーにもらった合言葉を入れてください。'}),
+h('button',{class:'primary big110 next127', text:'スタッフです（合言葉を入れる）→', onclick:function(){ backS154.remove(); openShopGuide146(); }}),
+h('button',{class:'big110', text:'わかりました', onclick:function(){ backS154.remove(); }})
+]);
+}else ownerAsk154(label);
+return false;
+}
 if(pinIsSet() || loadBroken59) return true;
 /* 忙しいときでも読めるよう、消える表示ではなく大きなボタン付きで知らせる */
 if(!document.querySelector('.modal')){
@@ -4736,6 +4768,7 @@ return false;
 /* v111 スタッフ権限: 大きな取消などは、暗証番号を入れた人だけ。
    スタッフの人は伝票をそのまま残して、オーナーに聞けばよい形にする。 */
 function askOwnerPin111(label, after){
+if(isStaff154()){ ownerAsk154(label); return; } /* v155 */
 if(!pinIsSet()){ guardPinSet109(label); return; }
 if(staffUnlocked || settingsUnlocked || ownerStatsOpen){ after(); return; }
 if(document.querySelector('.modal')) return;
@@ -4757,6 +4790,7 @@ h('button',{class:'big110', text:'やめる', onclick:function(){ back.remove();
    直前に暗証番号を通したときだけ進める。記録が読めない戻すこと時は通す。 */
 var ownerGateUntil116=0;
 function guardOwner116(label, after){
+if(isStaff154()){ ownerAsk154(label); return; } /* v155 */
 if(loadBroken59){ after(); return; }
 if(!pinIsSet()){ guardPinSet109(label); return; }
 if(staffUnlocked || settingsUnlocked || ownerStatsOpen || tsukeOwnerUnlocked91 || Date.now()<ownerGateUntil116){ after(); return; }
@@ -5304,6 +5338,8 @@ settings:{title:'設定の使い方', lines:[
 };
 function openHelp(){
 var t=HELP_TEXTS[S.ui.tab] || HELP_TEXTS.denpyo;
+if(isStaff154() && S.ui.tab==='history') t={title:'履歴の使い方',lines:['今日の伝票と、締めの記録が見られます。','「LINEまだ送っていない」が出たら、締めの画面から送ってください。']}; /* v155 */
+if(isStaff154() && S.ui.tab==='settings') t={title:'設定の使い方',lines:['一番上の「はじめにやること」だけ見れば大丈夫です。','合言葉がまだ入っていないときだけ、オーナーにもらった合言葉を入れてください。','値段は、見るだけです。']}; /* v155 */
 var kids=[h('h3',{text:t.title})];
 t.lines.forEach(function(line){ kids.push(h('div',{class:'help-line lead146',text:line})); });
 var back=null;
@@ -6878,7 +6914,7 @@ return true;
 /* v68（項目85）: 見てねから該当欄そのものへ飛ぶ（パネル全体ではなく入力欄・金額行）。
 見てねボタンは押すたびに次の件へ進む（同じ1件目に何度も飛ばない）。 */
 var jumpCycle68={key:'',idx:0};
-function goPinSetup135(){ /* v135: 暗証番号まだ決まっていない警告から、設定の上ではなく「オーナーだけの暗証番号」の欄そのものへ飛ぶ */
+function goPinSetup135(){ if(isStaff154()){ ownerAsk154('暗証番号を決めること'); return; } /* v155・v135: 暗証番号まだ決まっていない警告から、設定の上ではなく「オーナーだけの暗証番号」の欄そのものへ飛ぶ */
 S.ui.tab='settings';
 settingsOpen={'オーナーだけの暗証番号':true}; /* 他は畳んで、決める欄がすぐ見えるように */
 save(); render();
@@ -6886,7 +6922,7 @@ setTimeout(function(){
 if(scrollToId('pinPanel135')){
 var inp135=document.getElementById('pinSetInp135');
 setTimeout(function(){ if(inp135 && document.contains(inp135)){ try{ inp135.focus({preventScroll:true}); }catch(e){ inp135.focus(); } } },480);
-toast(pinFirstBlocked149()? 'オーナーからもらった文を貼ってね' : 'ここで暗証番号を決めてね（オーナーだけ）'); /* v149 */
+toast((STAFF152&&!PRACTICE124)&&!pinFirstBlocked149()? 'オーナーにもらった合言葉を入れてね' : (pinFirstBlocked149()? 'オーナーからもらった文を貼ってね' : 'ここで暗証番号を決めてね（オーナーだけ）')); /* v149・v153 */
 }else{ window.scrollTo(0,0); toast('設定で暗証番号を決めてください（オーナーだけ）'); }
 },60);
 }
@@ -7131,9 +7167,11 @@ var c=S.closings[date]; if(!c) return null;
 return {date:date, startCash:c.startCash||0, shiire:c.shiire||0, karaoke:c.karaoke||0, staff:JSON.parse(JSON.stringify(c.staff||[])), other:c.other||0, otherMemo:c.otherMemo||'', counted:c.counted||0, cashSales:null /* v115: 今の売上から計算する */, cashlessSales:(c.cashlessSales==null?null:c.cashlessSales), diffReason:c.diffReason||'', todayMemo:c.todayMemo||'', weather:c.weather||'', checklist:(c.checklist||{cash:false,slips:false,line:false})};
 }
 function ownerLockBtn134(big){ /* v134: 「🔒 オーナーだけ」の文字だけでは押せなかったので、暗証番号画面を開くボタンにする */
+if(isStaff154()) return h('span',{class:'v',text:'🔒'}); /* v155: スタッフ専用では入口にしない */
 return h('button',{class:'v owner-lock134'+(big?' big':''), type:'button', text:'🔒 オーナーだけ（押す）', onclick:function(){ askStaffUnlock(); }});
 }
 function askStaffUnlock(){
+if(isStaff154()){ ownerAsk154('給料の中身を開くこと'); return; } /* v155 */
 if(!pinIsSet()){ guardPinSet109('給料の中身を開くこと'); return; } /* v113 */
 if(document.querySelector('.modal')) return;
 var pinInp=h('input',{type:'password', inputmode:'numeric', maxlength:8, placeholder:'暗証番号', class:'amt-inp'});
@@ -7171,6 +7209,7 @@ return box;
 /* v70（項目93・94）: 鍵を開けることは短い説明＋その場のボタン。案内文と実際の場所を一致させる */
 function askUnlock70(date, after){
 /* v84（実務監査）: 締め後の鍵を開けることは暗証番号必須（設定済みの場合）。解除自体も履歴に残す */
+if(isStaff154()){ ownerAsk154('締め終わった日の鍵を開けること'); return; } /* v155 */
 var doUnlock84=function(){ closeUnlocked[date]=true; auditLog63('修正','締め後の鍵を開けた','鍵がかかっている','解除',date,null,null); save(); if(after) after(); else render(); };
 if(!pinIsSet()){ guardPinSet109('締め後の鍵を開けること'); return; } /* v113: 暗証番号まだ決まっていないままスタッフが解除できないようにする */
 if(document.querySelector('.modal')) return;
@@ -7188,14 +7227,15 @@ h('button',{text:'やめる', onclick:function(){ back84.remove(); }})
 ]);
 }
 function unlockBtn70(date, label, after){
+if(isStaff154()) return h('div',{class:'hint',text:'直すときは、オーナーに聞いてください。'}); /* v155: スタッフ専用では鍵の入口を出さない */
 return h('button',{class:'primary', id:'unlockBtn70', text:label||'🔓 鍵を開ける', onclick:function(){ askUnlock70(date, after); }});
 }
 function unlockPanel70(date){
 if(!S.closings[date]) return null;
 if(closeUnlocked[date]) return h('div',{class:'panel',id:'unlockPanel70'},[h('div',{class:'hint',text:'🔓 鍵が開いている。直したらLINE報告を送り直してください'})]);
 return h('div',{class:'panel',id:'unlockPanel70'},[
-h('div',{class:'warn',text:'🔒 '+fmtDate(date)+'は締め終わっています。直すときは下のボタンを押してください'}),
-unlockBtn70(date)
+h('div',{class:'warn',text:'🔒 '+fmtDate(date)+'は締め終わっています。'+(isStaff154()? '直すときは、オーナーに聞いてください。' : '直すときは下のボタンを押してください')}), /* v155 */
+isStaff154()? null : unlockBtn70(date)
 ]);
 }
 /* v54（設計4）: 締め済みの日の要約（鍵がかかっているはこの画面だけ。見るだけ） */
@@ -7220,7 +7260,7 @@ var dd=closingAsDraft(d.date); var exp2=expectedOf(dd, ts.total); var diff2=(par
 p.appendChild(h('button',{class:'primary go128 big110', text: c.editedAfterClose? '直した分をLINEで送る' : 'LINEで送る', onclick:function(){ showLineReport(dd, ts, exp2, diff2); }}));
 if(c.editedAfterClose && c.lineOpenedAt) p.appendChild(h('button',{class:'primary big110', text:'再送した（送った）', onclick:function(){ confirmLineSent62(d.date); }})); /* v110 */
 /* v55（項目34）: 締め終わり時に記録の控えを残す案内を出す */
-if(!PRACTICE124){ /* v124 練習用では控えの案内は出さない */
+if(!PRACTICE124 && !isStaff154()){ /* v124 練習用では控えの案内は出さない。v155 スタッフ専用でも出さない */
 p.appendChild(h('div',{class:'warn',text:'📦 控えを残しましょう。スマホが壊れると記録が全部消えます。締めの後は、記録の控えをLINEやメールに残してください。'}));
 p.appendChild(h('button',{text:'控えを共有して保存（オーナーだけ）', onclick:function(){
 /* 監査修正: 全記録の出すことはオーナーだけ（設定の記録の控えと同じ扱い） */
@@ -7335,7 +7375,7 @@ if(val113!==bizDate()){ bdInp.value=bizDate(); askOwnerPin111('営業日の変�
 var bizPanel126=h('div',{class:'panel',id:'closeBizPanel'});
 bizPanel126.appendChild(h('div',{class:'biz126'},[
 h('span',{class:'bt126',text:'営業日 '+fmtDate(bizDate())+(S.bizDate? '（手動）':'（自動）')}),
-h('button',{type:'button',text:closeBizOpen126? '閉じる ▲':'日付を変える ▼', onclick:function(){ closeBizOpen126=!closeBizOpen126; render(); }})
+isStaff154()? h('span',{text:''}) : h('button',{type:'button',text:closeBizOpen126? '閉じる ▲':'日付を変える ▼', onclick:function(){ closeBizOpen126=!closeBizOpen126; render(); }}) /* v155 */
 ]));
 if(S.bizDate) bizPanel126.appendChild(h('div',{class:'warn',text:'⚠ 営業日を手動で '+fmtDate(bizDate())+' にしています（自動では '+fmtDate(autoDate())+'）'}));
 if(closeBizOpen126){
@@ -7397,8 +7437,8 @@ h('div',{class:'hint',text:'金額を押してね。'}),
 if(!staffUnlocked){ /* v113: 暗証番号まだ決まっていないでもスタートレジのお金はスタッフが変えられない */
 var box46=h('div',{id:'closeStartField68'});
 box46.appendChild(h('div',{class:'sum'},[ h('span',{class:'k',text:'スタート'}), h('span',{class:'v',text:yen(d.startCash||0)}) ]));
-box46.appendChild(h('div',{class:'hint',text:'🔒 オーナーだけ直せるよ。'}));
-box46.appendChild(h('button',{text:'オーナーだけ', onclick:function(){ askStaffUnlock(); }}));
+box46.appendChild(h('div',{class:'hint',text:isStaff154()? 'スタートのお金は、そのまま使ってください。違っていたら、オーナーに聞いてください。' : '🔒 オーナーだけ直せるよ。'})); /* v155 */
+if(!isStaff154()) box46.appendChild(h('button',{text:'オーナーだけ', onclick:function(){ askStaffUnlock(); }}));
 return box46;
 }
 return h('div',{id:'closeStartField68'},[numField('スタート', function(){return d.startCash;}, function(v){ d.startCash=v; d.startCashAuto119=false; })]); /* v119: 手で直したら自動で上書きしない */
@@ -7572,7 +7612,7 @@ myField111('バック（出来高）','back')
 ]));
 }
 }
-staffPanel.appendChild(h('button',{text:'🔒 オーナーだけ：中身を開く', onclick:function(){ askStaffUnlock(); }}));
+if(!isStaff154()) staffPanel.appendChild(h('button',{text:'🔒 オーナーだけ：中身を開く', onclick:function(){ askStaffUnlock(); }})); /* v155 */
 }else{
 staffPanel.appendChild(h('div',{class:'staff-totals'}, totalsKids));
 }
@@ -8215,8 +8255,10 @@ h('button',{class:'big110', text:'ファイルが保存できないときは、�
 var ownerStatsOpen=false;
 var auditOpen88=false; /* v88: 直した記録は履歴に入るたび閉じた状態から */
 function openOwnerStats(){
+if(isStaff154()){ ownerAsk154('オーナーだけの画面を開くこと'); return; } /* v155 */
 if(document.querySelector('.modal')) return;
 if(pinFirstBlocked149()){ openPinSetupPaste149(function(){ openOwnerStats(); }); return; } /* v149: スタッフが最初の暗証番号を作れない */
+if((STAFF152&&!PRACTICE124) && !pinIsSet()){ openShopGuide146(); return; } /* v153: スタッフ専用では暗証番号を直接決めない（合言葉ができてしまう）。先に合言葉を入れる */
 if(!pinIsSet()){
 var setInp=h('input',{type:'password', inputmode:'numeric', maxlength:8, placeholder:'4〜8桁の数字（8桁がおすすめ）', class:'amt-inp'});
 var backSet=modal([
@@ -8355,7 +8397,7 @@ rp.appendChild(h('div',{class:'sum'},[h('span',{class:'k',text:r.name}), h('span
 });
 mp.appendChild(rp);
 }else{
-mp.appendChild(h('button',{class:'mini-btn', text:'🔒 オーナーだけ（月まとめ・報告を入れること）【暗証番号がいるよ】', onclick:function(){ openOwnerStats(); }}));
+if(!isStaff154()) mp.appendChild(h('button',{class:'mini-btn', text:'🔒 オーナーだけ（月まとめ・報告を入れること）【暗証番号がいるよ】', onclick:function(){ openOwnerStats(); }})); /* v155 */
 }
 (function(){ /* v62（H）: 入れてない日があるときの知らせ（直近14日） */
 var baseH62=autoDate().split('-'); var missH62=[];
@@ -8371,26 +8413,26 @@ tp.appendChild(h('div',{class:'sum'},[ h('span',{class:'k',text:'売上'}), h('s
 if(!tList.length) tp.appendChild(h('div',{text:'今日の会計はまだありません'}));
 tList.slice().reverse().forEach(function(x){
 tp.appendChild(h('div',{class:'hint',text:'伝票'+(x.no||'-')+(x.name?' '+x.name:'')+' ・ '+x.time+' '+yen(x.total)+(x.guests?' ・ '+x.guests+'人':'')+'（'+x.items.map(function(it){return it.name+'×'+it.qty;}).join('、')+'）'}));
-if(!S.closings[bizDate()]) tp.appendChild(h('button',{class:'mini-btn', text:'会計を取り消して未会計に戻す（オーナーだけ）', onclick:function(){
+if(!S.closings[bizDate()] && !isStaff154()) tp.appendChild(h('button',{class:'mini-btn', text:'会計を取り消して未会計に戻す（オーナーだけ）', onclick:function(){ /* v155 */
 askOwnerPin111('会計の取消', function(){
 ask('会計を取り消しますか', '伝票'+(x.no||'-')+'（'+yen(x.total)+'）の会計を取り消して、売上から外し、未会計の伝票に戻します。', '未会計に戻す', function(){ restoreSale(x.id); });
 });
 }}));
 });
-if(S.closings[bizDate()] && closeUnlocked[bizDate()]) tList.slice().reverse().forEach(function(x){
+if(S.closings[bizDate()] && closeUnlocked[bizDate()] && !isStaff154()) tList.slice().reverse().forEach(function(x){ /* v155 */
 tp.appendChild(h('button',{class:'mini-btn', text:'伝票'+(x.no||'-')+' を未会計に戻す（鍵が開いている）', onclick:function(){
 askOwnerPin111('会計の取消', function(){
 ask('会計を取り消しますか', '伝票'+(x.no||'-')+'（'+yen(x.total)+'）の会計を取り消して、売上から外し、未会計の伝票に戻します。締め後に変更したことになり、LINE報告の再送が必要になります。', '未会計に戻す', function(){ restoreSale(x.id);});
 });
 }}));
 });
-if(S.closings[bizDate()]) tp.appendChild(h('div',{class:'hint',text: closeUnlocked[bizDate()]? '🔓 鍵が開いている。直したらLINE報告を送り直してください': '🔒 締め終わっています。直すときは、この画面の一番上の「鍵を開ける」を押してください'}));
+if(S.closings[bizDate()]) tp.appendChild(h('div',{class:'hint',text: isStaff154()? '🔒 締め終わっています。直すときは、オーナーに聞いてください。' : (closeUnlocked[bizDate()]? '🔓 鍵が開いている。直したらLINE報告を送り直してください': '🔒 締め終わっています。直すときは、この画面の一番上の「鍵を開ける」を押してください')})); /* v155 */
 wrap.appendChild(tp);
-wrap.appendChild(monthPanel87);
+if(!isStaff154()) wrap.appendChild(monthPanel87); /* v155: 月まとめはスタッフ専用に出さない */
 
 var dates=Object.keys(S.closings).sort().reverse();
 var list=h('div',{class:'panel'},[ h('h2',{text:'締めの記録'})]);
-if(!ownerStatsOpen) list.appendChild(h('div',{class:'hint',text:'🔒 日ごとの売上はオーナーだけです。暗証番号で開くと見られます。'})); /* v116（監査2）: 日別売上を足して月間売上を手計算できないようにする */
+if(!ownerStatsOpen && !isStaff154()) list.appendChild(h('div',{class:'hint',text:'🔒 日ごとの売上はオーナーだけです。暗証番号で開くと見られます。'})); /* v116（監査2）・v155 */
 if(!dates.length) list.appendChild(h('div',{text:'まだ記録がありません'}));
 dates.forEach(function(dt){
 var c=liveClosing118(dt,S.closings[dt]); /* v118 */
@@ -8398,10 +8440,10 @@ var row=h('div',{class:'hrow', onclick:function(){
 S.ui.histOpen = S.ui.histOpen===dt? null: dt; save(); render();
 }},[
 h('span',{class:'d',text:dt}),
-h('span',{class:'a'},['売上 '+(ownerStatsOpen? yen(c.salesTotal||0) : '🔒 オーナーだけ'), h('br'), '合わない分 ', h('span',{class: diffCls(c.diff||0), text:(!ownerStatsOpen)?((c.diff||0)===0?'なし':'あり'):fmtDiff(c.diff||0)}), (c.closeId &&!c.lineSentAt)? h('span',{class:'imp-flag',text:' LINEまだ送っていない'}): null]) /* v116 */
+h('span',{class:'a'},[isStaff154()? '' : ('売上 '+(ownerStatsOpen? yen(c.salesTotal||0) : '🔒 オーナーだけ')), isStaff154()? '' : h('br'), '合わない分 ', /* v155 */ h('span',{class: diffCls(c.diff||0), text:(!ownerStatsOpen)?((c.diff||0)===0?'なし':'あり'):fmtDiff(c.diff||0)}), (c.closeId &&!c.lineSentAt)? h('span',{class:'imp-flag',text:' LINEまだ送っていない'}): null]) /* v116 */
 ]);
 list.appendChild(row);
-if(S.ui.histOpen===dt && !ownerStatsOpen){ /* 監査修正: 中身はオーナーだけ */
+if(S.ui.histOpen===dt && !ownerStatsOpen && !isStaff154()){ /* 監査修正: 中身はオーナーだけ。v155 スタッフ専用では出さない */
 list.appendChild(h('div',{},[
 h('div',{class:'hint',text:'🔒 締めの中身（給料・伝票の中身）はオーナーだけです。暗証番号で開くと見られます。'}),
 h('button',{class:'mini-btn', text:'🔒 オーナーだけを開く', onclick:function(){ openOwnerStats(); }})
@@ -8581,17 +8623,18 @@ var p=h('div',{class:'panel'},[ h('h2',{text:'メニューと値段'}) ]);
 (S.menu||[]).forEach(function(m){
 p.appendChild(h('div',{class:'sum'},[ h('span',{class:'k',text:m.name}), h('span',{class:'v',text:yen(m.price)}) ]));
 });
-p.appendChild(h('div',{class:'hint',text:'見るだけです。値段を変えるのはオーナーだけです（下のオーナーだけの中にあります）。'}));
+p.appendChild(h('div',{class:'hint',text:isStaff154()? '見るだけです。' : '見るだけです。値段を変えるのはオーナーだけです（下のオーナーだけの中にあります）。'})); /* v155 */
 return p;
 }
 function ownerLockPanel54(){
 var p=h('div',{class:'panel nofold54'},[ h('h2',{text:'🔒 オーナーだけ（暗証番号）'}) ]);
 p.appendChild(h('div',{class:'lead146',text:'値段・記録・合言葉は、オーナーだけが見られます。'})); /* v146 */
 p.appendChild(h('button',{class:'primary big110', text:'暗証番号を入れて開く', onclick:function(){ askSettingsUnlock(); }}));
-p.appendChild(h('button',{class:'big110', text:'合言葉の案内を開く', onclick:function(){ openShopGuide146(); }}));
+p.appendChild(h('button',{class:'big110', text:(STAFF152&&!PRACTICE124)? 'スタッフです（合言葉を入れる）' : '合言葉の案内を開く', onclick:function(){ openShopGuide146(); }})); /* v153 */
 return p;
 }
 function askSettingsUnlock(){
+if(isStaff154()){ ownerAsk154('オーナーだけの設定を開くこと'); return; } /* v155 */
 if(document.querySelector('.modal')) return;
 var pinInp=h('input',{type:'password', inputmode:'numeric', maxlength:8, placeholder:'暗証番号', class:'amt-inp'});
 var back=null;
@@ -9247,9 +9290,9 @@ function pinFromCode79(code){ return null; }
 /* v146 お店の合言葉の案内。1画面に1つだけ出し、次に押す所を1つだけ光らせる。
    オーナー=作ってコピーして渡す / スタッフ=貼って入れる。合言葉・暗証番号の仕組みは変えない。 */
 function shopGuideText146(code){
-return 'お店の合言葉です。\nスタッフ用レジを開いて、下の順に押してください。\n1「設定」\n2「合言葉の案内を開く」\n3「スタッフです」\n出てきた所に、この文を全部貼ってください。\n'+code;
+return 'お店の合言葉です。\nスタッフ専用レジを開いて、下の順に押してください。\n1「設定」\n2「スタッフです（合言葉を入れる）」\n出てきた所に、この文を全部貼ってください。\n'+code; /* v153: スタッフ専用の画面のボタン名に合わせた（合言葉そのものは変更なし） */
 }
-function openShopCode138(){ openShopGuide146(); } /* v146: 貼る画面へ直行せず、オーナー/スタッフを選ぶ案内から始める */
+function openShopCode138(){ openShopGuide146(); } /* v146・v153: 貼る画面へ直行せず案内から始める（スタッフ専用では入れる所だけ、オーナー用ではオーナー/スタッフを選ぶ） */
 function openShopGuide146(){
 if(document.querySelector('.modal')) return;
 var back=null;
@@ -9257,6 +9300,12 @@ function show146(kids){ if(back) back.remove(); back=modal(kids); return back; }
 function close146(){ if(back) back.remove(); back=null; }
 function head146(step,title,lead){ return [h('div',{class:'guide-step146',text:step}),h('h3',{text:title}),h('div',{class:'lead146',text:lead})]; }
 function choose146(){
+if((STAFF152&&!PRACTICE124)){ /* v153: スタッフ専用では合言葉を作れない。「スタッフです（合言葉を入れる）」だけ大きく出す */
+var kidsS=head146('スタッフ専用','合言葉を入れてください','オーナーにもらった合言葉を入れます。合言葉は、オーナー用で作ります。スタッフ専用では作れません。');
+kidsS.push(h('button',{class:'primary big110 next127',text:'スタッフです（合言葉を入れる）',onclick:staff146}));
+kidsS.push(h('button',{class:'big110',text:'やめる',onclick:close146}));
+show146(kidsS); return;
+}
 var kids=head146('お店の合言葉','あなたは、どっちですか？','オーナーとスタッフで、やることが違います。');
 kids.push(h('button',{class:'primary big110 next127',text:'オーナーです（合言葉を作って渡す）',onclick:owner146}));
 kids.push(h('button',{class:'big110',text:'スタッフです（合言葉を入れる）',onclick:staff146}));
@@ -9264,6 +9313,7 @@ kids.push(h('button',{class:'big110',text:'やめる',onclick:close146}));
 show146(kids);
 }
 function owner146(){
+if((STAFF152&&!PRACTICE124)){ choose146(); return; } /* v153: スタッフ専用では合言葉を作って渡す画面を開かない */
 if(pinFirstBlocked149()){ /* v149 */
 var kidsB=head146('オーナー','暗証番号は、文で入れます','このスマホでは直接決められません。オーナーのスマホで作った「暗証番号を入れる文」を貼ってください。');
 kidsB.push(h('button',{class:'primary big110 next127',text:'オーナーの文を貼る →',onclick:function(){ close146(); openPinSetupPaste149(); }}));
@@ -9300,8 +9350,8 @@ var kids=head146('オーナー 3/3','次は、スタッフのスマホです','�
 kids.push(h('div',{class:'guide-steps146'},[
 h('div',{text:'1. スタッフ用レジを開く'}),
 h('div',{text:'2. 下の「設定」を押す'}),
-h('div',{text:'3. 光っている「合言葉の案内を開く」を押す'}),
-h('div',{text:'4. 「スタッフです」を押して、貼る'})
+h('div',{text:'3. 光っている「スタッフです（合言葉を入れる）」を押す'}),
+h('div',{text:'4. 合言葉を貼って、「入れる」を押す'}) /* v153 */
 ]));
 kids.push(h('button',{class:'primary big110 next127',text:'終わる',onclick:function(){ close146(); render(); }}));
 kids.push(h('button',{class:'big110',text:'もう一度コピーする',onclick:function(){ copyReportText(shopGuideText146(code146),'合言葉をコピーしました'); }}));
@@ -9311,8 +9361,8 @@ function staff146(){
 if(shopKeyValid110(S.shopKey110)){
 var kids=head146('スタッフ','合言葉は、もう入っています','このスマホは、そのまま使えます。入れ直すときだけ、下を押してください。');
 kids.push(h('button',{class:'primary big110 next127',text:'終わる',onclick:function(){ close146(); render(); }}));
-kids.push(h('button',{class:'big110',text:'合言葉を入れ直す',onclick:pasteGate146}));
-kids.push(h('button',{class:'big110',text:'戻る',onclick:choose146}));
+if(!isStaff154()) kids.push(h('button',{class:'big110',text:'合言葉を入れ直す',onclick:pasteGate146})); /* v155: スタッフ専用では合言葉を変える入口を出さない */
+kids.push(h('button',{class:'big110',text:(STAFF152&&!PRACTICE124)? 'やめる' : '戻る',onclick:(STAFF152&&!PRACTICE124)? close146 : choose146})); /* v153 */
 show146(kids); return;
 }
 paste146();
@@ -9353,7 +9403,14 @@ choose146();
 }
 function startGuidePanel146(){ /* v146: 設定の一番上。次にやること1つだけ */
 var p=h('div',{class:'panel nofold54 guide-panel146'},[ h('h2',{text:'はじめにやること'}) ]);
-if(pinFirstBlocked149()){ /* v149 */
+if(isStaff154()){ /* v155: スタッフ専用では合言葉を入れる所だけ。暗証番号・渡す入口は出さない */
+if(!shopKeyValid110(S.shopKey110)){
+p.appendChild(h('div',{class:'lead146',text:'オーナーにもらった合言葉を入れてください。'}));
+p.appendChild(h('button',{class:'primary big110', id:'guideNextBtn146', text:'スタッフです（合言葉を入れる）→', onclick:function(){ openShopGuide146(); }}));
+}else{
+p.appendChild(h('div',{class:'lead146',text:'このスマホの準備は、終わっています。そのまま使えます。'}));
+}
+}else if(pinFirstBlocked149()){ /* v149 */
 p.appendChild(h('div',{class:'lead146',text:'合言葉は入っています。暗証番号を入れたいときは、オーナーからもらった文を貼ってください。スタッフの人が暗証番号を決めることはできません。'}));
 p.appendChild(h('button',{class:'primary big110', id:'guideNextBtn146', text:'オーナーの文を貼る →', onclick:function(){ openPinSetupPaste149(); }}));
 }else if(!pinIsSet()){
@@ -9363,8 +9420,12 @@ p.appendChild(h('button',{class:'primary big110', id:'guideNextBtn146', text:'1.
 p.appendChild(h('div',{class:'lead146',text:'お店の合言葉が、まだ合っていません。下のボタンを押してください。オーナーかスタッフか、選ぶだけです。'}));
 p.appendChild(h('button',{class:'primary big110', id:'guideNextBtn146', text:'合言葉の案内を開く →', onclick:function(){ openShopGuide146(); }}));
 }else{
+if((STAFF152&&!PRACTICE124)){ /* v153: スタッフ専用では渡すボタンを出さない */
+p.appendChild(h('div',{class:'lead146',text:'このスマホの準備は、終わっています。そのまま使えます。'}));
+}else{
 p.appendChild(h('div',{class:'lead146',text:'このスマホの準備は、終わっています。スタッフのスマホにも、同じ合言葉を入れてください。'}));
 p.appendChild(h('button',{class:'primary big110', text:'合言葉をスタッフに渡す', onclick:function(){ openShopGuide146(); }}));
+}
 }
 return p;
 }
@@ -9373,15 +9434,21 @@ var p=h('div',{class:'panel'},[ h('h2',{text:'スタッフのスマホのはじ�
 p.appendChild(h('div',{class:'lead146',text:shopKeyValid110(S.shopKey110)?
 '合言葉は、入っています。そのまま使えます。':
 '合言葉が、まだ合っていません。下のボタンを押してください。'})); /* v146 */
-p.appendChild(h('button',{class:'primary big110', text:'合言葉の案内を開く', onclick:function(){ openShopCode138(); }}));
-if(pinFirstBlocked149()){ /* v149 */
+if(!isStaff154() || !shopKeyValid110(S.shopKey110)) p.appendChild(h('button',{class:'primary big110', text:isStaff154()? 'スタッフです（合言葉を入れる）' : '合言葉の案内を開く', onclick:function(){ openShopCode138(); }})); /* v153・v155 */
+if(isStaff154()){ /* v155: 暗証番号の入口は出さない */
+p.appendChild(h('div',{class:'hint',text:shopKeyValid110(S.shopKey110)? 'そのまま使えます。スマホの画面鍵もかけてください。' : 'スマホの画面鍵もかけてください。'}));
+}else if(pinFirstBlocked149()){ /* v149 */
 p.appendChild(h('div',{class:'hint',text:'暗証番号は、オーナーのスマホで作った文を貼ったときだけ入ります。スタッフの人が決めることはできません。スマホの画面鍵もかけてください。'}));
 p.appendChild(h('button',{class:'big110', text:'オーナーの文を貼る', onclick:function(){ openPinSetupPaste149(); }}));
 }else if(!pinIsSet()){
+if((STAFF152&&!PRACTICE124)){ /* v153: スタッフ専用では暗証番号を直接決めない（合言葉ができてしまう） */
+p.appendChild(h('div',{class:'hint',text:'合言葉は、オーナー用で作ります。オーナーにもらった合言葉を入れてください。暗証番号は、オーナーの文を貼ったときだけ入ります。'}));
+}else{
 p.appendChild(h('div',{class:'hint',text:'何も入っていない新しいスマホだけ、オーナーが暗証番号を直接決められます。合言葉を入れた後は、オーナーの文で入れます。'}));
 p.appendChild(h('button',{class:'big110', text:'オーナーが暗証番号を決める', onclick:function(){ goPinSetup135(); }})); /* v135 */
+}
 }else{
-p.appendChild(h('div',{class:'hint',text:'暗証番号は、入っています。変えるときは、オーナーがこのスマホで入れ直してください。'}));
+p.appendChild(h('div',{class:'hint',text:(STAFF152&&!PRACTICE124)? '暗証番号は、入っています。変えるときは、オーナー用でやってください。' : '暗証番号は、入っています。変えるときは、オーナーがこのスマホで入れ直してください。'})); /* v153 */
 }
 return p;
 }
@@ -9664,6 +9731,7 @@ p.appendChild(h('button',{class:'big110', text:'本物のレジを開く', oncli
 p.appendChild(h('div',{class:'hint',text:'スタッフの練習用です。本物とそっくり同じ画面で、伝票・会計・締め・ツケを練習できます。記録は本物と別に保存されるので、本物の売上には入りません。LINE報告も実際には送りません。'}));
 p.appendChild(h('div',{class:'hint',text:'練習用を開くと、設定の「練習用レジ（スタッフ用）」に「1ヶ月分を入れて試す」ボタンがあります。30日分のいろんなお客さんの記録を入れて、月まとめやツケの残りを試せます。'})); /* v125 */
 p.appendChild(h('button',{class:'primary big110', text:'練習用レジを開く', onclick:function(){ openPractice150(); }})); /* v150: 同じページで開く。長い文字は出ない */
+if(!(STAFF152&&!PRACTICE124)){ /* v154: スタッフ専用では渡すアドレス自体（表示・コピー・LINE送信）を出さない。渡すのはオーナー用からだけ */
 p.appendChild(h('div',{class:'hint',text:'練習用を開いてホーム画面に追加すると、オーナー用（金）・スタッフ専用（青）とは別の「練習用レジ」（緑）アイコンができます。スタッフに渡す練習用のアドレスは下の1つです。'})); /* v152 */
 p.appendChild(h('div',{class:'hint',style:'word-break:break-all;font-weight:700',text:PRACTICE_URL124}));
 p.appendChild(h('button',{class:'primary big110', text:'LINEで練習用を送る', onclick:function(){
@@ -9671,6 +9739,7 @@ var text='お店の練習用レジ（'+APP_VER123+'）です。本物とは別�
 openLine150(text);
 }}));
 p.appendChild(h('button',{class:'big110', text:'練習用のアドレスをコピー', onclick:function(){ copyReportText(PRACTICE_URL124,'練習用のアドレスをコピーしました'); }}));
+}
 
 }
 return p;
@@ -9772,7 +9841,11 @@ wrap.appendChild(sp);
 wrap.appendChild(employeeStartPanel110()); /* v110 */
 wrap.appendChild(syncPanel112()); /* v112 */
 var pp=h('div',{class:'panel', id:'pinPanel135'},[ h('h2',{text:'オーナーだけの暗証番号'})]); /* v135: 警告からの飛び先 */
-if(pinIsSet()){
+if(isStaff154()){ /* v155: スタッフ専用では合言葉を作る・変える・表示・コピー・送信、暗証番号を決める・変える入口を出さない（入れる所だけ） */
+pp.appendChild(h('h3',{text:'お店の合言葉'}));
+pp.appendChild(h('div',{class:'lead146',text:shopKeyValid110(S.shopKey110)? '合言葉は、入っています。そのまま使えます。' : '合言葉が、まだ入っていません。オーナーにもらった合言葉を入れてください。'}));
+if(!shopKeyValid110(S.shopKey110)) pp.appendChild(h('button',{class:'primary big110',text:'スタッフです（合言葉を入れる）',onclick:function(){ openShopGuide146(); }}));
+}else if(pinIsSet()){
 pp.appendChild(h('div',{class:'lead146',text:'暗証番号は、決まっています。'})); /* v146 */
 var curInp=h('input',{type:'password', inputmode:'numeric', maxlength:8, placeholder:'今の暗証番号'});
 var newInp=h('input',{type:'password', inputmode:'numeric', maxlength:8, placeholder:'新しい暗証番号（4〜8桁・8桁がおすすめ）'});
@@ -9828,17 +9901,19 @@ var beforePin113=snapshot113(); var rc90c=pinSet90(setInp.value); if(!commitOrRo
 wrap.appendChild(pp);
 
 var shp=h('div',{class:'panel'},[ h('h2',{text:'スタッフにレジを渡す'})]);
-shp.appendChild(h('div',{class:'lead146',text:'渡すのは、下のアドレス1つだけです。青い「スタッフ専用」アイコンになります。オーナー用（黒と金）とは別です。ほかのアドレスは渡さないでください。'})); /* v152 */
-shp.appendChild(h('div',{class:'hint',style:'word-break:break-all;font-weight:700',text:STAFF_URL152})); /* v152 */
-shp.appendChild(h('div',{class:'hint',text:'今の版は '+APP_VER123+' です。スタッフの画面の上に青く「スタッフ専用」と大きく出て、版も同じか見てください。違うときは、このアドレスから開き直してください。前のアイコンが残っていたら、消してこのアドレスから入れ直してください（記録は消えません）。'})); /* v152 */
-shp.appendChild(h('div',{class:'guide-steps146'},[h('div',{text:'1. 下のボタンで、レジを送る'}),h('div',{text:'2. 合言葉も渡す（下のボタン）'})]));
-shp.appendChild(h('button',{class:'primary big110', text:'LINEでレジを送る', onclick:function(){
-var text='お店のスタッフ専用レジ（'+APP_VER123+'）です。開いて、右上の「︙」→「アプリをインストール」（無ければ「ホーム画面に追加」）で置いてください。青い「スタッフ専用」アイコンができます。\n開いたら、画面の上に青く「スタッフ専用」と大きく出て、「'+APP_VER123+'」と出ているか確認してください。違うときは、オーナーに教えてください。前のアイコンが残っていたら消してください。\n'+STAFF_URL152;
+/* v154: 渡すのは青いスタッフ専用のアドレス1つだけ。オーナー用のアドレスはこの画面に出さない（コピー・LINE送信も青いスタッフ専用だけ） */
+shp.appendChild(h('div',{class:'hand-warn154',text:'渡すのは青いスタッフ専用だけ。黒と金のオーナー用は渡さない'}));
+shp.appendChild(h('div',{class:'lead146',text:'🔵 青いスタッフ専用のアドレス（渡すのは、これ1つだけ）'}));
+shp.appendChild(h('div',{class:'hand-url154',text:STAFF_URL152}));
+shp.appendChild(h('button',{class:'primary big110', text:'LINEで青いスタッフ専用を送る', onclick:function(){
+var text='お店のスタッフ専用レジ（'+APP_VER123+'）です。渡すのは、この青いスタッフ専用だけです。開いて、右上の「︙」→「アプリをインストール」（無ければ「ホーム画面に追加」）で置いてください。青い「スタッフ専用」アイコンができます。\n開いたら、画面の上に青く「スタッフ専用」と大きく出て、「'+APP_VER123+'」と出ているか確認してください。違うときは、オーナーに教えてください。前のアイコンが残っていたら消してください。\n'+STAFF_URL152;
 openLine150(text);
 }}));
-shp.appendChild(h('button',{class:'big110', text:'スタッフ専用のアドレスをコピーする', onclick:function(){ copyReportText(STAFF_URL152,'スタッフ専用のアドレスをコピーしました'); }})); /* v152 */
+shp.appendChild(h('button',{class:'big110', text:'青いスタッフ専用のアドレスをコピーする', onclick:function(){ copyReportText(STAFF_URL152,'青いスタッフ専用のアドレスをコピーしました'); }}));
+shp.appendChild(h('div',{class:'hint',text:'今の版は '+APP_VER123+' です。スタッフの画面の上に青く「スタッフ専用」と大きく出て、版も同じか見てください。違うときは、上の青いアドレスから開き直してください。前のアイコンが残っていたら、消して上の青いアドレスから入れ直してください（記録は消えません）。'}));
+shp.appendChild(h('div',{class:'guide-steps146'},[h('div',{text:'1. 上のボタンで、青いスタッフ専用を送る'}),h('div',{text:'2. 合言葉も渡す（下のボタン）'})]));
 shp.appendChild(h('button',{class:'big110', text:'合言葉の案内を開く', onclick:function(){ openShopGuide146(); }})); /* v146 */
-wrap.appendChild(shp);
+if(!(STAFF152&&!PRACTICE124)) wrap.appendChild(shp); /* v153: スタッフ専用では「スタッフにレジを渡す」を出さない */
 
 var hsp=h('div',{class:'panel'},[ h('h2',{text:'ホーム画面に追加'})]);
 hsp.appendChild(h('div',{class:'hint',text:PRACTICE124? 'ホーム画面に置くと、緑の「練習用レジ」アイコンができます。追加したら電波のある所で一度開いてください。その後は電波が無くても開けます。' : (STAFF152? 'ホーム画面に置くと、青い「スタッフ専用」アイコンができます。オーナー用（黒と金）とは別です。追加したら電波のある所で一度開いてください。その後は電波が無くても開けます。前のアイコンが残っていたら消してください。' : 'ホーム画面に置くと、黒と金の「オーナー用」アイコンができます。スタッフ専用（青）とは別です。追加したら電波のある所で一度開いてください。その後は電波が無くても開けます。')})); /* v152 */
@@ -9850,7 +9925,7 @@ hsp.appendChild(h('button',{class:'big110', text:'本物のレジを開く', onc
 hsp.appendChild(h('div',{class:'hint',text:'今は練習用です。この画面をホーム画面に追加すると、緑の「練習用レジ」アイコンができます。'}));
 }else{
 hsp.appendChild(h('button',{class:'big110', text:'ホーム画面用のページを開く', onclick:function(){ openHomePage150(); }}));
-hsp.appendChild(h('div',{class:'hint',text:'電波が無い所でも開けるのは、ホーム画面用ページから追加したアイコンです。記録は今のページと共通なので、そのまま使えます。オーナー用のアドレスはスタッフに渡さないでください（渡すのは「スタッフにレジを渡す」の青いスタッフ専用アドレスだけです）。'})); /* v152 */
+hsp.appendChild(h('div',{class:'hint',text:(STAFF152&&!PRACTICE124)? '電波が無い所でも開けるのは、ホーム画面用ページから追加したアイコンです。記録は今のページと共通なので、そのまま使えます。' : '電波が無い所でも開けるのは、ホーム画面用ページから追加したアイコンです。記録は今のページと共通なので、そのまま使えます。渡すのは青いスタッフ専用だけ。黒と金のオーナー用は渡さないでください（渡す所は「スタッフにレジを渡す」です）。'})); /* v152・v154 */
 }
 }
 hsp.appendChild(h('button',{text:'電波がなくても開けるように準備する', onclick:function(){
@@ -9970,7 +10045,14 @@ var ia=order56.indexOf(ta), ib=order56.indexOf(tb);
 return (ia<0?99:ia)-(ib<0?99:ib);
 }).forEach(function(ch){ wrap.appendChild(ch); });
 var emp56=['色と音','メニューと値段','ホーム画面に追加','練習用レジ（スタッフ用）','スタッフのスマホのはじめ方','スマホ同士の合わせ方']; /* v140 */ /* v56（項目43）: 色テーマはスタッフOK */
-if(pinIsSet() && !settingsUnlocked){
+if(isStaff154()){ /* v155: スタッフ専用では、暗証番号があっても無くても、スタッフが使う設定だけ。オーナーだけの入口は出さない */
+Array.prototype.slice.call(wrap.children).forEach(function(ch){
+if(!ch.querySelector) return;
+var h2s154=ch.querySelector('h2'); if(!h2s154) return;
+if(emp56.indexOf(h2s154.textContent)>=0) return;
+wrap.removeChild(ch);
+});
+}else if(pinIsSet() && !settingsUnlocked){
 Array.prototype.slice.call(wrap.children).forEach(function(ch){
 if(!ch.querySelector) return;
 var h2=ch.querySelector('h2'); if(!h2) return;
@@ -10084,8 +10166,8 @@ root.appendChild(head);
 /* v145: 暗証番号未設定の帯はスタッフ側に出さない（設定のオーナー側に残す）。お店の合言葉の帯は今までどおり */
 if(!loadBroken59 && !shopKeyValid110(S.shopKey110)){
 var sb116=h('div',{class:'warn unsent-red63 pin-jump135', id:'shopKeyBanner116', onclick:function(){ openShopCode138(); }}); /* v146: 貼る画面へ直行せず、オーナー/スタッフを選ぶ案内を開く */
-sb116.appendChild(h('div',{text:'⚠ お店の合言葉が、まだ合っていません。このままだと、LINE報告が本物か分かりません。下のボタンを押してください。'}));
-sb116.appendChild(h('button',{class:'primary big110', id:'shopKeyBtn146', text:'合言葉の案内を開く →', onclick:function(ev){ if(ev&&ev.stopPropagation) ev.stopPropagation(); openShopCode138(); }}));
+sb116.appendChild(h('div',{text:(STAFF152&&!PRACTICE124)? '⚠ 合言葉が、まだ入っていません。オーナーにもらった合言葉を入れてください。' : '⚠ お店の合言葉が、まだ合っていません。このままだと、LINE報告が本物か分かりません。下のボタンを押してください。'})); /* v153 */
+sb116.appendChild(h('button',{class:'primary big110', id:'shopKeyBtn146', text:(STAFF152&&!PRACTICE124)? 'スタッフです（合言葉を入れる）→' : '合言葉の案内を開く →', onclick:function(ev){ if(ev&&ev.stopPropagation) ev.stopPropagation(); openShopCode138(); }})); /* v153 */
 root.appendChild(sb116);
 }
 /* v64（項目77）: 伝票タブでは未会計バーをメニューの下に出す（viewDenpyo側）。他タブは従来どおり上 */
@@ -10110,7 +10192,7 @@ root.appendChild(ub55);
 });
 /* v121: 控えが古いまま放置されないよう、締め・履歴タブでも知らせてその場で外に残せるようにする。
    伝票タブ（接客中）には出さない。閉じたらこの起動中は出さない。 */
-if(!PRACTICE124 && !loadBroken59 && !backupNagDismissed121 && backupStale117() && /* v124 練習用では出さない */
+if(!PRACTICE124 && !isStaff154() && !loadBroken59 && !backupNagDismissed121 && backupStale117() && /* v124 練習用・v155 スタッフ専用では出さない */
 Object.keys(S.closings||{}).length && (S.ui.tab==='close' || S.ui.tab==='history')){
 var bb121=h('div',{class:'warn unsent-red63', id:'backupStaleBanner121'});
 bb121.appendChild(h('div',{text:'⚠ 記録の控えがスマホの外に残っていません（'+(S.lastBackup? '最後に出したのは'+fmtDate(S.lastBackup) : 'まだ出していません')+'）。スマホが壊れたり記録が消えたりすると戻せません。オーナーの人は、共有してLINEやメールに残してください。'}));
