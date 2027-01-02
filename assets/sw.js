@@ -1,9 +1,9 @@
-/* BAR INFINITY オーナー用・スタッフ専用・練習用レジ オフライン用（v156）
+/* BAR INFINITY オーナー用・スタッフ専用・練習用レジ オフライン用（v159）
    assets/sw.js として置き、ホーム画面のアイコンからは
    assets/index.html（本体と同じ内容のコピー）を開く。
    一度開いて準備が終われば、電波が無くても開ける。
    保存する物は、このフォルダ（assets/）の中の物だけにそろえる。 */
-var CACHE117 = 'barinf-denpyo-v156';
+var CACHE117 = 'barinf-denpyo-v159';
 /* v122: レジ自身の保存はこの名前で始まる物だけ。同じドメインにある
    他のアプリ（模合帳など）の保存は、更新の掃除でも読み出しでも触らない。 */
 var CACHE_PREFIX122 = 'barinf-denpyo-';
@@ -21,13 +21,16 @@ self.addEventListener('install', function (e) {
       /* v117: 画面本体と manifest が保存できなければ準備完了にしない
          （「準備できています」と出たのにオフラインで開けないのを防ぐ）。
          アイコンだけは、無くても開けるので失敗を許す。 */
-      var essential = ['./', 'index.html', 'owner.html', 'manifest.json', 'staff.html', 'manifest-staff.json', 'practice.html', 'manifest-practice.json'].map(scopeUrl117); /* v152 オーナー用・スタッフ専用・練習用もオフラインで開けるように */
-      var optional = ['icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon-staff-180.png', 'icon-staff-192.png', 'icon-staff-512.png', 'icon-staff-maskable-512.png', 'icon-practice-180.png', 'icon-practice-192.png', 'icon-practice-512.png', 'icon-practice-maskable-512.png']
+      /* v158: 配布用には owner.html が入っていない（スタッフに渡さないため）。
+         owner.html を必須にすると配布先で準備が失敗するので、あれば保存する任意扱いにする。
+         オーナー用入りで置いた場合は今までどおり保存される。 */
+      var essential = ['./', 'index.html', 'manifest.json', 'staff.html', 'manifest-staff.json', 'practice.html', 'manifest-practice.json'].map(scopeUrl117); /* v152 スタッフ専用・練習用もオフラインで開けるように */
+      var optional = ['owner.html', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon-staff-180.png', 'icon-staff-192.png', 'icon-staff-512.png', 'icon-staff-maskable-512.png', 'icon-practice-180.png', 'icon-practice-192.png', 'icon-practice-512.png', 'icon-practice-maskable-512.png']
         .map(scopeUrl117);
       return Promise.all(essential.map(function (u) { return cache.add(u); }))
         .then(function () {
           return Promise.all(optional.map(function (u) {
-            return cache.add(u).catch(function () { /* アイコンは無くても開ける */ });
+            return cache.add(u).catch(function () { /* owner.html・アイコンは無くても開ける */ });
           }));
         });
     }).then(function () { return self.skipWaiting(); })

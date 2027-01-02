@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- v156 オーナー用の「スタッフにレジを渡す」画面で表示・コピー・LINE送信する青いスタッフ専用アドレスを、配布先トップ（https://moaicho-okinawa.github.io/barinf-denpyo/）に変えた（前は assets / staff.html）。記録・計算・合言葉・LINE報告・スタッフ専用で消した項目は変更なし。
+<!-- v159 中6件修正: ①暗証番号は余分な桁を付けても開かず、番号も変わらない（v137の自動登録し直しを廃止。6桁で登録済みの人は6桁のまま入れる）②LINE報告の見える文から給料合計・あるはずの現金・合わない分の金額・その他メモを外し、現金チェックは合ってる/合ってないだけにした。取り込み用データからもツケ客の電話・メモ・名前の履歴と伝票メモを外した（取り込み側は電話・メモが無い分を食い違いにしない）③締め終わった後でもスタッフが新しい会計を続けられ、締め画面で数え直して保存→LINE再送できる（給料・仕入れ等の直しは今までどおりオーナーだけ。締め後会計は履歴に残る）④報告を短くした（空の項目を入れない、給料等の二重持ちをやめる、伝票合計を1行に、分割の見出しを短く）。取り込みの形（D54・署名）は同じで、前の版でも取り込める。合言葉を持つ人が本物扱いの報告を作れる点は、合言葉が全員共通の仕組みの限界で未修正（D54の中身も暗号ではなく、給料内訳は取り込みに要るため残る）。保存キー・価格・計算・重大1削除保護・sw.jsのowner任意は変更なし。
+     v157 重大1修正: 会計から戻した伝票（fromSale）の品目を減らす・消す、人数を減らす、金額が減る「戻す」、会計済み伝票を消す操作は、オーナー暗証番号確認（askOwnerPin111）を通らないとできないようにした。スタッフ専用では暗証番号の入口を出さず「オーナーに聞いてください」だけ出す（v153〜v155の仕様そのまま）。暗証番号が無いスマホでは理由入力だけでは消せなくなった。通常伝票の注文追加・個数減らし・会計は今までどおり。記録の保存キー・価格・計算・締め・LINE報告の形は変更なし。
+     v156 オーナー用の「スタッフにレジを渡す」画面で表示・コピー・LINE送信する青いスタッフ専用アドレスを、配布先トップ（https://moaicho-okinawa.github.io/barinf-denpyo/）に変えた（前は assets / staff.html）。記録・計算・合言葉・LINE報告・スタッフ専用で消した項目は変更なし。
      v155 スタッフ専用に要らないものを全部消した: 合言葉を作る・変える・表示する・コピーする・送る、暗証番号を決める・変える（文を貼る所も）、スタッフにレジを渡すアドレス、オーナーだけの画面への入口（設定・履歴・締め・ツケ・伝票の鍵／暗証番号の入口）をスタッフ専用に出さない。合言葉を入れる所と、伝票・会計・締め・ツケ・練習用などスタッフが使うものは残した。オーナー用は今までどおり。記録・計算・合言葉・LINE報告の中身は変更なし。
      v154 オーナーがスタッフに渡すアドレスを間違えないようにした: オーナー用の設定「スタッフにレジを渡す」では「渡すのは青いスタッフ専用だけ。黒と金のオーナー用は渡さない」と大きく書き、青いスタッフ専用のアドレス1つだけを大きな青い枠で出す。コピーもLINE送信もそのアドレスだけ（オーナー用のアドレスは渡す画面に出さない）。スタッフ専用の画面では、渡すアドレス自体（スタッフ専用・練習用の表示／コピー／LINE送信）を出さない。記録・計算・合言葉・LINE報告の中身は変更なし。
      v153 スタッフ専用では合言葉を作れないようにした: 合言葉の案内は、スタッフ専用では「スタッフです（合言葉を入れる）」だけを大きく出し、「オーナーです（合言葉を作って渡す）」は出さない。設定のはじめにやること・スタッフのスマホのはじめ方・オーナーだけの暗証番号の所・上の帯でも、スタッフ専用では合言葉の表示・コピー・LINE送信・新しい合言葉・暗証番号の直接作成（合言葉ができてしまう）を出さず、入れる所だけ出す。「スタッフにレジを渡す」もスタッフ専用では出さない。オーナー用では今までどおり合言葉を作って渡せる。記録・計算・合言葉・LINE報告の中身は変更なし。
@@ -43,7 +45,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BAR INFINITY スタッフ専用 v156</title>
+<title>BAR INFINITY スタッフ専用 v159</title>
 <link rel="manifest" href="manifest-staff.json">
 <meta name="theme-color" content="#123a6d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -884,7 +886,7 @@ if(!w150) copyReportText(text,'LINEを開けなかったので、文をコピー
 if(PRACTICE124) document.body.classList.add('practice124');
 /* v117 配布の一本化（v114から継続）: 版表示と、スタッフに渡すアドレスはここだけを正とする。
    ほかのアドレス（ホーム画面用ページ等）はスタッフに渡さない。 */
-var APP_VER123='v156';
+var APP_VER123='v159';
 var DIST_URL117='https://moaicho-okinawa.github.io/barinf-denpyo/';
 var STAFF_URL152=DIST_URL117; /* v156: スタッフに渡すアドレスは配布先トップ（青いスタッフ専用）。渡す画面の表示・コピー・LINE送信は全部ここを使う */
 var PRACTICE_URL124=DIST_URL117+'assets/'+'practice.html'; /* v124 練習用のアドレス。v150: 1つのファイルで開いたときに表示・コピー・LINE送信へ長い文字が混ざらない組み立て方（アドレス自体は今までと同じ） */
@@ -1040,6 +1042,14 @@ function auditLog63(kind, label, before, after, date, no, total){
 if(!Array.isArray(S.auditLogs)) S.auditLogs=[];
 S.auditLogs.push({id:uid(), at:todayStr()+' '+nowTime(), date:date||bizDate(), kind:kind, label:label||'', before:(before==null?'':String(before)), after:(after==null?'':String(after)), no:(no==null?null:no), total:(total==null?null:total)});
 if(S.auditLogs.length>500) S.auditLogs=S.auditLogs.slice(-500);
+}
+/* v157 重大1修正: 会計から戻した伝票（fromSale）の金額が減る操作はオーナー確認が要る。
+   スタッフ専用では askOwnerPin111 が暗証番号の入口を出さず案内だけ出す。 */
+var fromSaleOwnerOk157=false;
+function guardFromSale157(slip,label,retry){
+if(!slip || !slip.fromSale || fromSaleOwnerOk157) return true;
+askOwnerPin111(label, function(){ fromSaleOwnerOk157=true; try{ retry(); }finally{ fromSaleOwnerOk157=false; } });
+return false;
 }
 /* v116（監査2）: 今入っている給料が、スタッフの自分で入れた分で入ったものか。
    自分で入れた分なら直した記録に残っているので、入れ直しは暗証番号なしでよい。
@@ -1265,21 +1275,16 @@ if(g.lockedUntil && Date.now()<g.lockedUntil){ toast(pinLockedText90()); return 
 var entered137=digits138(v); /* v138: 全角・空白まじりでも同じ暗証番号として読む */
 if(entered137.length<4 || entered137.length>8) return false; /* v138: 空欄・桁違いは間違い回数に入れない（鍵防止） */
 var ok=pinMatches137(entered137);
-/* v137: 前の版は暗証番号の欄が6桁までだったため、8桁で決めたつもりでも
-   最初の6桁だけが登録されていた。7〜8桁で入れて最初の6桁が合ったら開き、
-   入れた全部（7〜8桁）を新しい暗証番号として登録し直す。次からは全部が要る。
-   忘れたときのコードは変えない。 */
-var upgraded137=false;
-if(!ok && /^[0-9]{7,8}$/.test(entered137) && pinMatches137(entered137.slice(0,6))){
-ok=true; upgraded137=true;
-}
+/* v159: v137の「7〜8桁で入れて最初の6桁が合ったら開いて登録し直す」は廃止。
+   打ち間違いで余分な桁を付けても開かず、暗証番号も変わらない。
+   6桁で登録済みの人は、そのまま6桁で入れる。桁を変えたいときは
+   オーナーが暗証番号変更で決め直す。 */
 if(ok){ g.fails=0; g.lockedUntil=0; g.lockCount112=0;
-if(upgraded137 || !S.pinHash || S.pinHash.v<112){ /* v112: 正しく入れたときに強い形（PBKDF2）へ移す */
+if(!S.pinHash || S.pinHash.v<112){ /* v112: 正しく入れたときに強い形（PBKDF2）へ移す */
 var salt112=pinSalt90(); S.pinHash={salt:salt112, hash:pbkdf2Hex112(entered137, salt112, PIN_ITER112), v:112, iter:PIN_ITER112};
 S.pin=null;
 try{ save(); }catch(e){}
 }
-if(upgraded137) toast('暗証番号を'+entered137.length+'桁にしました。次からも同じ'+entered137.length+'桁で入れてね');
 return true; }
 pinFail112();
 return false;
@@ -3436,14 +3441,14 @@ var custById={}; S.tsuke.customers.forEach(function(c){ custById[c.id]=c;});
 (incoming.customers||[]).forEach(function(c){
 if(!c||typeof c.id!=='string'||!c.id||typeof c.name!=='string'||!c.name.trim()){ rejected++; return;}
 if(c.practice) return;
-if(!custById[c.id]){ var nc=JSON.parse(JSON.stringify(c)); S.tsuke.customers.push(nc); custById[c.id]=nc; addedC++;}
+if(!custById[c.id]){ var nc=JSON.parse(JSON.stringify(c)); if(nc.phone===undefined) nc.phone=''; if(nc.memo===undefined) nc.memo=''; if(!Array.isArray(nc.nameHistory)) nc.nameHistory=[]; S.tsuke.customers.push(nc); custById[c.id]=nc; addedC++;} /* v159 */
 else {
 var local=custById[c.id];
-if(local.name!==c.name || (local.phone||'')!==(c.phone||'') || (local.memo||'')!==(c.memo||'')){
+if(local.name!==c.name || (c.phone!==undefined && (local.phone||'')!==(c.phone||'')) || (c.memo!==undefined && (local.memo||'')!==(c.memo||''))){ /* v159: 電話・メモが入っていない報告は食い違いにしない */
 conflict++;
 tsukeRecordConflict92({kind:'customer',id:c.id,name:local.name,
 detail:'お客さんの情報が違います（今：'+local.name+'／届いた分：'+c.name+'）。今の情報を残しました。',
-incoming:{name:c.name,phone:c.phone||'',memo:c.memo||''}});
+incoming:{name:c.name,phone:(c.phone!==undefined?c.phone:(local.phone||'')),memo:(c.memo!==undefined?c.memo:(local.memo||''))}}); /* v159 */
 }
 }
 });
@@ -3633,7 +3638,7 @@ S.tsuke.entries.forEach(function(x){ if(x.customerId===cf.incoming.customerId&&(
 });
 var entries=S.tsuke.entries.filter(function(e){ return !e.practice&&(e.recDate===date||e.resolveFor96||e.supersededBy96||related96[e.id]);});
 var ids={}; entries.forEach(function(e){ ids[e.customerId]=1;});
-return {customers:S.tsuke.customers.filter(function(c){ return ids[c.id] && !c.practice;}),entries:entries,totalBalance:tsukeTotalBalance91(),
+return {customers:S.tsuke.customers.filter(function(c){ return ids[c.id] && !c.practice;}).map(function(c){ var o159={}; Object.keys(c).forEach(function(k){ if(k!=='phone'&&k!=='memo'&&k!=='nameHistory') o159[k]=c[k]; }); return o159; }) /* v159: LINE報告に電話・メモを入れない */,entries:entries,totalBalance:tsukeTotalBalance91(),
 conflicts:S.tsuke.conflicts.filter(function(cf){ return cf.kind==='overalloc'||cf.kind==='refund-device-designation'||cf.kind==='refund-device-fork';}),
 refundDevice97:S.tsuke.refundDevice97||null,refundDeviceHistory97:S.tsuke.refundDeviceHistory97||[],senderDevice99:S.tsuke.deviceId97,senderStaff100:tsukeIsStaff91(),transferClaims100:S.tsuke.transferClaims100||[],transferAcks100:S.tsuke.transferAcks100||[],recoveryAcks103:S.tsuke.recoveryAcks103||[],supersededTransfers103:S.tsuke.supersededTransfers103||[],transferChain106:S.tsuke.transferChain106||[]};
 }
@@ -5669,6 +5674,7 @@ var slip=curSlip(); var e=lastUndo128(slip.id); if(!e) return;
 if(slipPaidElsewhere110(slip)) return;
 var restored=null; try{ restored=JSON.parse(e.before); }catch(err){}
 if(!restored||restored.id!==slip.id) return;
+if(slipTotal(restored)<slipTotal(slip) && !guardFromSale157(slip,'会計から戻した伝票の金額を減らすこと',function(){ doUndo128(); })) return; /* v157 */
 var beforeAll128=snapshot113();
 for(var i=0;i<S.slips.length;i++) if(S.slips[i].id===slip.id) S.slips[i]=restored;
 undoStack128.splice(undoStack128.indexOf(e),1);
@@ -5700,6 +5706,7 @@ undoBarTimer128=setTimeout(function(){ if(bar.parentNode) bar.remove(); },60000)
 }
 function setGuests(n){
 if(slipPaidElsewhere110(curSlip())) return false; /* v110 */
+if(n<(curSlip().guests||0) && !guardFromSale157(curSlip(),'会計から戻した伝票の人数を減らすこと',function(){ setGuests(n); })) return false; /* v157 */
 /* v55（項目26）: 人数（チャージ）も注文の一部として止める。0に戻す操作だけは通す */
 if(n>0 && !openCheckDone()){ toast('先にレジのお金確認を保存してください'); return false; }
 n=Math.max(0, n|0);
@@ -5999,6 +6006,7 @@ refresh74();
 }
 function changeQty(key, d){
 if(slipPaidElsewhere110(curSlip())) return false; /* v110 */
+if(d<0 && !guardFromSale157(curSlip(),'会計から戻した伝票の品目を減らすこと',function(){ changeQty(key,d); })) return false; /* v157 */
 var slip=curSlip();
 if(d>0){ var tgt81=null; slip.items.forEach(function(it){ if(it.key===key) tgt81=it; });
 if(tgt81 && isNomiStartName(tgt81.name) && slip.guests>0 && !slip.guestsAuto65 && nomiQty65(slip)>=slip.guests){ toast('客数（'+slip.guests+'人）より多く飲み放題は入れられません'); return false; }
@@ -6028,6 +6036,7 @@ return true;
 /* v54（項目18）: 注文を1品まるごと消す（押し間違いをその場で直す） */
 function removeItemLine(key){
 if(slipPaidElsewhere110(curSlip())) return false; /* v110 */
+if(!guardFromSale157(curSlip(),'会計から戻した伝票の品目を消すこと',function(){ removeItemLine(key); })) return false; /* v157 */
 var slip=curSlip();
 var target=null;
 slip.items.forEach(function(it){ if(it.key===key) target=it; });
@@ -6244,15 +6253,15 @@ return probs;
 /* v54（項目12・設計5）: 会計済みだった伝票を消すときは、暗証番号（設定時）と理由が要り、記録が残る。
 会計直後の取り消しバーは従来どおり軽いまま（直後と確定後で重み分け）。 */
 function askDeletePaidSlip(slip){
-var pinInp=pinIsSet()? h('input',{type:'password', inputmode:'numeric', maxlength:8, placeholder:'暗証番号'}): null;
+/* v157 重大1修正: 暗証番号が無いスマホでも理由だけで消せていた穴を閉じる。
+   スタッフ専用では暗証番号の入口を出さず、オーナーに聞く案内だけ出す。 */
+askOwnerPin111('会計済みの伝票を消すこと', function(){
 var rsInp=h('input',{type:'text', placeholder:'消す理由（例：二重に会計した）'});
 var back=null;
 var kids=[h('h3',{text:'会計済みの伝票を消します'}),
 h('div',{class:'hint',text:'この伝票は、いちど会計したものを未会計に戻した伝票です。消すと、その売上の記録が無くなります。消した記録（日時・伝票番号・金額・理由）は「履歴」に残ります。'})];
-if(pinInp) kids.push(h('label',{class:'f'},['暗証番号', pinInp]));
 kids.push(h('label',{class:'f'},['消す理由', rsInp]));
 kids.push(h('button',{class:'danger', text:'消す', onclick:function(){
-if(pinIsSet() && !pinCheck90(pinInp.value)){ toast('暗証番号が違います'); return;}
 if(!rsInp.value.trim()){ toast('消す理由を入れてください'); return;}
 var no=slip.no||'', tot=slipTotal(slip);
 if(!Array.isArray(S.delLogs)) S.delLogs=[];
@@ -6262,6 +6271,7 @@ dropCurSlip(); save(); render(); toast('伝票'+no+'を消しました（記録�
 }}));
 kids.push(h('button',{text:'やめる', onclick:function(){ back.remove();}}));
 back=modal(kids);
+});
 }
 function viewDenpyo(){
 var wrap=h('div',{class:'wrap'});
@@ -6593,10 +6603,12 @@ h('div',{class:'calcok129',text:'✓ 計算OK・お釣りも自動だよ'}) /* v
 ];
 var ckDate54=slip.bizDay||bizDate();
 if(S.closings && S.closings[ckDate54] && !closeUnlocked[ckDate54]){
-kids.push(h('div',{class:'warn',text:'🔒 この日はもう締め終わっています。会計するには、鍵を開けてください' /* v70（項目93・94） */}));
-kids.push(unlockBtn70(ckDate54, '🔓 鍵を開けて会計する', function(){ back.remove(); confirmCheckout(); }));
-kids.push(h('button',{text:'やめる', onclick:function(){ back.remove(); }}));
-}else{
+/* v159: 早く締めすぎても、スタッフが新しい会計を続けられる。
+   締め後の会計は履歴に残り、締め画面で数え直してLINE再送が要る。
+   給料・仕入れなど締めた中身の直しは今までどおりオーナーだけ。 */
+kids.push(h('div',{class:'warn',text:'⚠ この日は締め終わっています。会計すると締め後の変更になります。会計のあと、締め画面でお金を数え直して、LINE報告を送り直してください'}));
+}
+{
 kids.push(
 h('div',{class:'ck-row68'},[recvView,changeEl]), /* v68（項目87） */
 calcPad,
@@ -6632,7 +6644,7 @@ var totalNow118=slipTotal(slip);
 if(!(totalNow118>0)){ toast('⚠ 合計が'+yen(totalNow118)+'なので会計できません。金額を直すか、伝票を取消してください'); render(); return; } /* v120 */
 var prob129=calcCheck129(slip); if(prob129.length){ toast('⚠ 止めたよ：'+prob129[0]+'。直してね'); render(); return; } /* v129 け: 最後にもう一度確かめる */
 var ckDate118=slip.bizDay||bizDate();
-if(S.closings && S.closings[ckDate118] && !closeUnlocked[ckDate118]){ toast('⚠ この日はもう締め終わっています。会計はまだ終わっていません。鍵を開けてから、もう一度会計してください'); render(); return; }
+/* v159: 締め後の新しい会計はスタッフでもできる（履歴に残し、数え直しと再送が要る） */
 if(expectTotal118!=null && totalNow118!==expectTotal118){ toast('⚠ 伝票の合計が変わっています（'+yen(expectTotal118)+' → '+yen(totalNow118)+'）。内容を確認して、もう一度会計してください'); render(); return; }
 if(pay91 && (parseInt(pay91.cashAmount,10)||0)+(parseInt(pay91.tsukeAmount,10)||0)!==totalNow118){ toast('⚠ 現金とツケの中身が合計と合いません。もう一度会計してください'); render(); return; }
 if(recv118!=null && recv118<totalNow118){ toast('⚠ 預かり金が合計に足りません。もう一度会計してください'); render(); return; }
@@ -6650,7 +6662,7 @@ cashAmount:pay91?pay91.cashAmount:total, tsukeAmount:pay91?pay91.tsukeAmount:0, 
 S.sales.push(sale);
 if(S.daysOff && S.daysOff[sale.date]) delete S.daysOff[sale.date]; /* v109: 売上が入った日は休みではない */
 if(pay91 && pay91.tsukeAmount>0){ tsukeAddEntry91({type:'charge',customerId:pay91.customer.id,amount:pay91.tsukeAmount,date:sale.date,dueDate:pay91.dueDate||'',staff:pay91.staff||'',saleId:sale.id,idemKey:pay91.idemKey}); }
-if(S.closings && S.closings[sale.date]){ S.closings[sale.date].editedAfterClose=true; }
+if(S.closings && S.closings[sale.date]){ S.closings[sale.date].editedAfterClose=true; auditLog63('修正','締め後に会計した','',yen(total),sale.date,saleNo119,total); } /* v159 */
 dropCurSlip();
 /* v113: 保存できなければ会計前に戻す（伝票は未会計のまま残る） */
 if(!commitOrRollback113(before113,'⚠ 保存できていません。会計はまだ終わっていません。伝票はそのまま残っています。空き容量やブラウザの設定を確認して、もう一度会計してください')) return;
@@ -7050,7 +7062,7 @@ push148(ln); /* v148: 行の途中では切らない（取り込み用データ�
 });
 if(cur) chunks.push(cur);
 var n=chunks.length;
-return chunks.map(function(c,i){ return '【LINE報告 '+(i+1)+'/'+n+'通目】全部で'+n+'通あります。順番に全部送ってください。受け取る人は全部まとめて貼ってください。\n'+c;});
+return chunks.map(function(c,i){ return '【LINE報告 '+(i+1)+'/'+n+'通目】全部で'+n+'通。順番に全部送って、受け取る人は全部まとめて貼ってください。\n'+c;}); /* v159: 見出しを短く */
 }
 
 /* v110 再送対策: 締め後に直した内容を、送る前に締めへ入れることする。
@@ -7258,7 +7270,32 @@ else if(c.closeId && c.lineOpenedAt){ p.appendChild(h('div',{class:'warn',text:'
 if(c.weather) p.appendChild(h('div',{class:'sum'},[ h('span',{class:'k',text:'天気'}), h('span',{class:'v',text:c.weather}) ])); /* v62（O） */
 if(c.editedAfterClose) p.appendChild(h('div',{class:'hint',text:'締め後に変更されています。下の大きなボタンからLINE報告を再送してください。受け取る側では同じ日の最新に置き換わり、二重にはなりません。'}));
 var dd=closingAsDraft(d.date); var exp2=expectedOf(dd, ts.total); var diff2=(parseInt(dd.counted,10)||0)-exp2;
-p.appendChild(h('button',{class:'primary go128 big110', text: c.editedAfterClose? '直した分をLINEで送る' : 'LINEで送る', onclick:function(){ showLineReport(dd, ts, exp2, diff2); }}));
+if(c.editedAfterClose){
+/* v159: 締め後に会計したら、スタッフでもお金を数え直して保存できる。
+   直せるのは数えたお金と合わない理由だけ。給料・仕入れ・スタートは変えられない。 */
+var recountInp159=h('input',{type:'text',inputmode:'numeric',class:'amt-inp',value:fmtAmt(c.counted||0)});
+var recountReason159=h('input',{type:'text',placeholder:'合わない理由（¥1,000以上合わないときは必須）',value:c.diffReason||''});
+p.appendChild(h('div',{class:'hint',text:'締め後に変更がありました。レジのお金を数え直して入れてください。'}));
+p.appendChild(h('label',{class:'f'},['数え直したお金',recountInp159]));
+p.appendChild(h('label',{class:'f'},['合わない理由',recountReason159]));
+p.appendChild(h('button',{class:'primary big110',text:'数え直して保存する',onclick:function(){
+var orig159=S.closings[d.date]; if(!orig159) return;
+var newCounted159=parseAmt(recountInp159.value);
+var dd159=closingAsDraft(d.date); var ts159=salesOf(d.date); var exp159=expectedOf(dd159, ts159.total);
+if(Math.abs(newCounted159-exp159)>=1000 && !String(recountReason159.value||'').trim()){ toast('合わない理由を入れてください（¥1,000以上合わないときは必須です）'); return; }
+var before159=snapshot113();
+orig159.counted=newCounted159; orig159.diffReason=String(recountReason159.value||'').trim();
+orig159.expected=exp159; orig159.diff=newCounted159-exp159;
+orig159.salesTotal=ts159.total; orig159.salesCount=ts159.count; orig159.guestsTotal=ts159.guests;
+orig159.cashSales=cashSalesOf91(dd159,ts159);
+orig159.rev110=num110(orig159.rev110)+1; orig159.savedAt=nowTime(); orig159.savedAtFull=todayStr()+' '+nowTime();
+orig159.lineSentAt=null; orig159.lineOpenedAt=null; /* 再送が要る */
+auditLog63('修正','締め後に数え直した',yen(c.counted||0),yen(newCounted159),d.date,null,newCounted159);
+if(!commitOrRollback113(before159,'⚠ 保存できていません。数え直しはまだ保存されていません。もう一度やってください')) return;
+render(); toast('数え直して保存しました。下のボタンでLINE報告を送り直してください');
+}}));
+}
+p.appendChild(h('button',{class:'primary go128 big110', text: c.editedAfterClose? '直した分をLINEで送る' : 'LINEで送る', onclick:function(){ var dd3=closingAsDraft(d.date); var ts3=salesOf(d.date); var exp3=expectedOf(dd3, ts3.total); showLineReport(dd3, ts3, exp3, (parseInt(dd3.counted,10)||0)-exp3); }})); /* v159: 数え直した分で送る */
 if(c.editedAfterClose && c.lineOpenedAt) p.appendChild(h('button',{class:'primary big110', text:'再送した（送った）', onclick:function(){ confirmLineSent62(d.date); }})); /* v110 */
 /* v55（項目34）: 締め終わり時に記録の控えを残す案内を出す */
 if(!PRACTICE124 && !isStaff154()){ /* v124 練習用では控えの案内は出さない。v155 スタッフ専用でも出さない */
@@ -7779,25 +7816,41 @@ var salesList110=S.sales.filter(function(x){ return x.date===date;});
 var src110=c; /* v115（監査1）: 入れるための記録は締め記録を正とする（未保存の下書きを混ぜない） */
 var closing110={startCash:src110.startCash||0, shiire:src110.shiire||0, karaoke:src110.karaoke||0,
 cancelCount:cancelSummary63(date).count, cancelTotal:cancelSummary63(date).total,
-other:src110.other||0, otherMemo:src110.otherMemo||'', counted:num110(src110.counted),
-cashSales:null, cashlessSales:(c.cashlessSales==null?null:c.cashlessSales),
+other:src110.other||0, counted:num110(src110.counted),
+cashSales:null,
 salesTotal:0, salesCount:0, guestsTotal:0, expected:0, diff:0,
-diffReason:src110.diffReason||'', weather:src110.weather||'', checkIssueCount:c.checkIssueCount||0,
 staff:(src110.staff||[]).filter(function(p){ return p.name||p.fixed||p.back; })
 .map(function(p){ return {name:p.name||'', fixed:num110(p.fixed), back:num110(p.back), advance:0}; })};
+/* v159: 空の項目は入れない（取り込み側は無い項目を空として読む）。報告を短くするため */
+if(src110.otherMemo) closing110.otherMemo=src110.otherMemo;
+if(c.cashlessSales!=null) closing110.cashlessSales=c.cashlessSales;
+if(src110.diffReason) closing110.diffReason=src110.diffReason;
+if(src110.weather) closing110.weather=src110.weather;
+if(c.checkIssueCount) closing110.checkIssueCount=c.checkIssueCount;
 /* v110: 合計は今の伝票から計算する（締め後の変更でも入れられる） */
 recomputeClosing110(closing110, date, salesList110);
-closing110.expParts110=expPartsOf110(c, c.closeId); /* v115 */
+var parts159=expPartsOf110(c, c.closeId); /* v115 */
+var partKeys159=Object.keys(parts159);
+/* v159: 自分の分だけなら二重に入れない（取り込み側が締めの中身から作り直す）。
+   別のスマホの分が混ざっているときは今までどおり入れる */
+if(!(partKeys159.length===1 && partKeys159[0]===c.closeId)) closing110.expParts110=parts159;
 var payload={v:54, date:date, closeId:c.closeId, rev110:num110(c.rev110),
 savedAt:c.savedAt||'', savedAtFull:c.savedAtFull||'',
 closing:closing110,
-sales:salesList110.map(function(x){ return {id:x.id||null, slipId:x.slipId||null, no:x.no||null, time:x.time||'', name:x.name||'', guests:x.guests||0, total:x.total||0, memo:x.memo||'', tsukeAmount:x.tsukeAmount||0, tsukeCustomerId:x.tsukeCustomerId||null, cashAmount:(x.cashAmount==null?null:x.cashAmount), items:(x.items||[]).map(function(it){ return {name:it.name, price:it.price, qty:it.qty};})};}),
+sales:salesList110.map(function(x){ var o159={id:x.id||null, slipId:x.slipId||null, no:x.no||null, time:x.time||'', guests:x.guests||0, total:x.total||0, cashAmount:(x.cashAmount==null?null:x.cashAmount), items:(x.items||[]).map(function(it){ return {name:it.name, price:it.price, qty:it.qty};})};
+if(x.name) o159.name=x.name; /* v159: 空の項目と伝票メモは入れない */
+if(x.tsukeAmount) o159.tsukeAmount=x.tsukeAmount;
+if(x.tsukeCustomerId) o159.tsukeCustomerId=x.tsukeCustomerId;
+return o159; }),
 unpaidCount:unpaidSlipsFor119(date).length, /* v119 */
 openCheck:(S.openChecks && S.openChecks[date]) ? {expected:S.openChecks[date].expected||0, counted:S.openChecks[date].counted||0, diff:S.openChecks[date].diff||0, at:S.openChecks[date].at||''} : null,
-auditLogs:(S.auditLogs||[]).filter(function(x){ return x.date===date && String(x.label||'').indexOf('注文追加 ')!==0; }),
+auditLogs:(S.auditLogs||[]).filter(function(x){ return x.date===date && String(x.label||'').indexOf('注文追加 ')!==0; })
+.map(function(x){ var o159={}; Object.keys(x).forEach(function(k){ if(x[k]!==null && x[k]!=='') o159[k]=x[k]; }); return o159; }), /* v159: 空の項目を入れない */
 tsuke:tsukeReportPayload91(date),
 resetLogs:(S.resetLogs||[])
 };
+if(!payload.openCheck) delete payload.openCheck; /* v159 */
+if(!payload.resetLogs || !payload.resetLogs.length) delete payload.resetLogs;
 if(shopKeyValid110(S.shopKey110)){ payload.sigV110=3; payload.sig109=reportSig110(payload); } /* v112: お店の合言葉でHMAC確認のしるし */
 payload.sum=checksum62(JSON.stringify(payload));
 var raw;
@@ -8183,18 +8236,16 @@ lines.push('仕入れ −'+yen(d.shiire||0)); /* v63（項目73）: 0円の日�
 if(d.karaoke) lines.push('カラオケ −'+yen(d.karaoke));
 /* v54（項目13）: 報告文にも1人ずつの中身は載せない。合計だけにする（中身は入れるための記録の中だけ） */
 if(staffGrossTotal(d)>0){
-lines.push('給料 合計 −'+yen(staffGrossTotal(d)));
+lines.push('給料 入力済み（金額はオーナーだけ）'); /* v159: 給料の金額を見える文に出さない */
 /* v65（項目80）: LINE報告に「今夜の現金支給」は載せない */
 }
-if(d.other) lines.push('その他 −'+yen(d.other)+(d.otherMemo?'（'+d.otherMemo+'）':''));
-lines.push('あるはずの現金 '+yen(exp));
+if(d.other) lines.push('その他 −'+yen(d.other)); /* v159: メモを見える文に出さない */
 lines.push('数えた現金 '+yen(parseInt(d.counted,10)||0));
-lines.push('合わない分 '+fmtDiff(diff));
+lines.push('現金チェック '+(diff===0?'合ってるよ':'合ってない（金額はオーナーだけ）')); /* v159: あるはずの現金と合わない分の金額を見える文に出さない */
 if(d.diffReason) lines.push('合わない理由：'+d.diffReason);
 if(ts.list && ts.list.length){
 lines.push('');
-lines.push('【伝票ごとの合計】');
-ts.list.forEach(function(x){ lines.push('伝票'+(x.no||'-')+' '+yen(x.total));});
+lines.push('伝票合計 '+ts.list.map(function(x){ return (x.no||'-')+':'+yen(x.total); }).join(' / ')); /* v159: 1行に短く */
 }
 (S.resetLogs||[]).filter(function(x){ return !x.reported; }).forEach(function(x){ lines.push('⚠ 記録を消して最初からにしました（'+x.at+'）'); }); /* v72（項目97） */
 /* v116（監査2）: 給料の自分で入れた分と、PIN・お店の合言葉まだ決まっていないを報告に明記する */
